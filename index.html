@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Junta Directiva 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary:#1a237e; --secondary:#3949ab; --bg-card:#ffffff; --bg-main:#f5f7fa; --text-primary:#1a1a1a; --text-secondary:#5f6368; --border:#e0e0e0; }
+        body { margin:0; padding:0; font-family:'Inter',sans-serif; background-color:var(--bg-main); color:var(--text-primary); overflow:hidden; }
+        .nav { height:52px; background:var(--bg-card); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 15px; position:fixed; top:0; left:0; right:0; z-index:1000; }
+        .nav-left,.nav-right { display:flex; align-items:center; gap:10px; }
+        .nav-logo { font-weight:700; font-size:0.9rem; color:var(--primary); letter-spacing:-0.5px; }
+        .nav-btn { background:none; border:1px solid var(--border); border-radius:6px; cursor:pointer; padding:4px 8px; color:var(--text-secondary); transition:all 0.2s; }
+        .nav-btn:hover { background:#f0f0f0; color:var(--text-primary); }
+        .slide-counter { font-size:0.75rem; font-weight:600; color:var(--text-secondary); }
+        .btn-save { background:var(--primary); color:white; border:none; }
+        .btn-save:hover { background:var(--secondary); color:white; }
+        select { padding:4px; border-radius:4px; border:1px solid var(--border); font-size:0.8rem; color:var(--text-primary); }
+        .slides-wrapper { margin-top:52px; height:calc(100vh - 52px); overflow-y:auto; position:relative; }
+        .slide { display:none; padding:25px 40px; max-width:1200px; margin:0 auto; animation:fadeIn 0.4s ease; }
+        .slide.active { display:block; }
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        h1,h2,h3 { margin:0; }
+        .title-slide { text-align:center; margin-top:40px; }
+        .title-slide h1 { font-size:2.5rem; color:var(--primary); margin-bottom:10px; }
+        .title-slide .subtitle { font-size:1.2rem; color:var(--text-secondary); margin-bottom:40px; }
+        .section-header { margin-bottom:25px; border-bottom:1px solid var(--border); padding-bottom:10px; display:flex; justify-content:space-between; align-items:end; }
+        .section-header h2 { font-size:1.4rem; color:var(--primary); }
+        .section-header p { font-size:0.85rem; color:var(--text-secondary); margin-top:4px; }
+        .badge { font-size:0.7rem; background:#e8eaf6; color:#3949ab; padding:2px 8px; border-radius:4px; margin-left:10px; vertical-align:middle; font-weight:600; }
+        .toggle-switch { display:inline-flex; background:#e0e0e0; border-radius:8px; padding:4px; }
+        .toggle-btn { padding:6px 16px; border-radius:6px; border:none; background:transparent; font-weight:700; font-size:0.8rem; color:var(--text-secondary); cursor:pointer; transition:all 0.2s; }
+        .toggle-btn.active { background:#ffffff; color:var(--primary); box-shadow:0 2px 4px rgba(0,0,0,0.1); }
+        .agenda-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; max-width:900px; margin:0 auto; }
+        .agenda-item { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:20px; text-align:center; cursor:pointer; transition:transform 0.2s,box-shadow 0.2s; }
+        .agenda-item:hover { transform:translateY(-3px); box-shadow:0 4px 12px rgba(0,0,0,0.08); border-color:var(--primary); }
+        .agenda-item .icon { font-size:2rem; margin-bottom:10px; }
+        .agenda-item .label { font-weight:700; color:var(--text-primary); margin-bottom:5px; }
+        .agenda-item .desc { font-size:0.8rem; color:var(--text-secondary); }
+        .cards-grid { display:grid; gap:15px; width:100%; }
+        .cols-3 { grid-template-columns:repeat(3,1fr); }
+        .cols-2 { grid-template-columns:2fr 1.2fr; }
+        .card { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:15px; position:relative; display:flex; flex-direction:column; justify-content:space-between; }
+        .card-top-line { position:absolute; top:0; left:0; right:0; height:3px; border-radius:12px 12px 0 0; }
+        .card-label { font-size:0.75rem; font-weight:600; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.5px; }
+        .card-value { font-size:1.8rem; font-weight:700; color:var(--text-primary); margin:5px 0; }
+        .card-sub { font-size:0.7rem; color:var(--text-secondary); }
+        .green { color:#2e7d32; } .red { color:#c62828; } .orange { color:#ef6c00; } .blue { color:#1565c0; } .purple { color:#6a1b9a; }
+        .table-wrap { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-top:20px; }
+        .table-title { padding:12px 15px; font-weight:700; font-size:0.85rem; border-bottom:1px solid var(--border); background:#fafafa; }
+        table { width:100%; border-collapse:collapse; font-size:0.8rem; }
+        th { text-align:center; padding:10px; background:#fafafa; color:var(--text-secondary); font-weight:600; border-bottom:1px solid var(--border); }
+        td { padding:10px; text-align:center; border-bottom:1px solid var(--border); color:var(--text-primary); }
+        tr:last-child td { border-bottom:none; }
+        .total-row { background:#f5f7fa; font-weight:700; }
+        .total-final { background:var(--primary); }
+        .total-final td { color:#ffffff!important; font-weight:800; }
+        tr.clickable { cursor:pointer; transition:background 0.1s; }
+        tr.clickable:hover { background:#f0f4ff; }
+        .aligned-table { table-layout:fixed; width:100%; border-collapse:collapse; margin-top:0px; }
+        .aligned-table th,.aligned-table td { padding:10px 2px; text-align:center; font-size:0.75rem; word-wrap:break-word; border-bottom:1px solid var(--border); transition:background-color 0.2s; }
+        .aligned-table th:first-child,.aligned-table td:first-child { text-align:left; padding-left:10px; }
+        .aligned-table tbody tr:nth-child(even) { background-color:#f8f9fa; }
+        .aligned-table tbody tr:hover { background-color:#e8eaf6; }
+        .aligned-table th { border-bottom:2px solid var(--border); font-weight:700; color:var(--text-secondary); }
+        .chart-box { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:15px; height:100%; display:flex; flex-direction:column; }
+        .chart-title { font-size:0.8rem; font-weight:700; color:var(--text-secondary); margin-bottom:10px; flex-shrink:0; }
+        .chart-layout { display:flex; height:160px; padding-top:20px; }
+        .y-axis { display:flex; flex-direction:column; justify-content:space-between; padding-right:15px; color:var(--text-secondary); font-size:0.9rem; text-align:right; min-width:60px; border-right:1px dashed var(--border); margin-right:15px; padding-bottom:0px; font-weight:600; }
+        .y-axis span { line-height:0; }
+        .bars { flex:1; display:flex; align-items:flex-end; justify-content:space-around; height:100%; background-image:linear-gradient(var(--border) 1px,transparent 1px); background-size:100% 25%; border-bottom:1px solid var(--border); }
+        .bar-col { display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end; width:25%; position:relative; }
+        .bar { width:100%; border-radius:4px 4px 0 0; position:relative; display:flex; align-items:center; justify-content:center; transition:height 0.5s ease; z-index:1; }
+        .bar.ppto { background:#e0e0e0; border:1px dashed #bdbdbd; }
+        .bar-val { font-size:1.2rem; font-weight:800; color:var(--text-primary); margin-bottom:0; background:rgba(255,255,255,0.9); padding:4px 8px; border-radius:4px; box-shadow:0 2px 4px rgba(0,0,0,0.1); }
+        .bar-lbl { position:absolute; top:100%; left:50%; transform:translateX(-50%); font-size:1.0rem; margin-top:12px; color:var(--text-secondary); font-weight:700; white-space:nowrap; }
+        .bar-pct { position:absolute; bottom:100%; top:auto; left:50%; transform:translateX(-50%); font-size:0.95rem; font-weight:800; white-space:nowrap; margin-bottom:2px; }
+        .grouped-container { display:flex; height:260px; padding-top:10px; width:100%; margin-bottom:40px; }
+        .grouped-chart { flex:1; display:flex; align-items:flex-end; justify-content:space-between; height:100%; border-bottom:1px solid #e0e0e0; background-image:linear-gradient(var(--border) 1px,transparent 1px),radial-gradient(#cfd8dc 1.5px,transparent 1.5px); background-size:100% 25%,15px 15px; background-position:0 0,0 0; }
+        .group { display:flex; align-items:flex-end; gap:0; height:100%; position:relative; flex:1; justify-content:center; }
+        .gb { width:36px; border-radius:2px 2px 0 0; position:relative; display:flex; justify-content:center; align-items:flex-end; transition:height 0.6s ease; }
+        .gb.y25 { background:#9fa8da; border:1px solid #7986cb; } 
+        .gb.pp { background:#a5d6a7; border:1px solid #81c784; } 
+        .gb.re { background:#ffcc80; border:1px solid #ffb74d; } 
+        .gb-val { font-size:0.9rem; color:rgba(0,0,0,0.85); font-weight:800; writing-mode:vertical-rl; white-space:nowrap; z-index:2; padding-bottom:8px; }
+        .gb-pct { position:absolute; top:-22px; left:50%; transform:translateX(-50%); font-size:0.8rem; color:var(--text-secondary); font-weight:700; white-space:nowrap; }
+        .group-lbl { position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:12px; font-size:0.85rem; color:var(--text-secondary); text-align:center; width:110px; line-height:1.1; font-weight:700; bottom:auto; }
+        #chart-s3-ub .gb, #chart-s5-ub .gb, #chart-s7-ub .gb { min-height:14px; }
+        #chart-s3-ub .gb-val, #chart-s5-ub .gb-val, #chart-s7-ub .gb-val { writing-mode:horizontal-tb; font-size:0.7rem; padding-bottom:2px; letter-spacing:-0.5px; text-align:center; width:100%; }
+        .gb[style*="height:0%"], .gb[style*="height: 0%"] { min-height:0!important; border:none!important; background:transparent!important; }
+        .gb[style*="height:0%"] .gb-val, .gb[style*="height: 0%"] .gb-val, .gb[style*="height:0%"] .gb-pct, .gb[style*="height: 0%"] .gb-pct { display:none!important; }
+        .g-legend { display:flex; gap:20px; justify-content:center; margin-top:30px; padding-bottom:10px; }
+        .gl-item { display:flex; align-items:center; gap:6px; font-size:0.85rem; color:var(--text-secondary); }
+        .gl-box { width:14px; height:14px; border-radius:3px; }
+        .zoom-hint { text-align:right; font-size:0.7rem; color:var(--primary); margin-bottom:5px; font-style:italic; cursor:pointer; }
+        .zoom-hint:hover { text-decoration:underline; }
+        .progress-bg { height:6px; background:rgba(0,0,0,0.08); border-radius:3px; overflow:hidden; margin-top:8px; }
+        .progress-fill { height:100%; border-radius:3px; transition:width 0.8s ease; }
+        .progress-labels { display:flex; justify-content:space-between; font-size:0.6rem; color:var(--text-secondary); margin-top:3px; }
+        .sidebar { position:fixed; top:52px; left:-280px; width:280px; height:calc(100vh - 52px); background:var(--bg-card); border-right:1px solid var(--border); z-index:1500; transition:left 0.3s; overflow-y:auto; padding:15px; }
+        .sidebar.open { left:0; }
+        .sidebar-overlay { display:none; position:fixed; top:52px; left:0; right:0; bottom:0; background:rgba(0,0,0,0.4); z-index:1400; }
+        .sidebar-overlay.show { display:block; }
+        .sb-section { margin-bottom:18px; }
+        .sb-title { font-size:0.6rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary); margin-bottom:6px; font-weight:700; }
+        .sb-item { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:8px; cursor:pointer; font-size:0.78rem; color:var(--text-secondary); transition:all 0.2s; }
+        .sb-item:hover,.sb-item.active { background:rgba(57,73,171,0.12); color:var(--text-primary); }
+        .sb-dot { width:6px; height:6px; border-radius:50%; }
+        .modal-bg { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.85); z-index:2000; align-items:center; justify-content:center; backdrop-filter:blur(5px); }
+        .modal-bg.show { display:flex; }
+        .modal { background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:30px; width:90%; max-width:800px; max-height:85vh; overflow-y:auto; box-shadow:0 20px 50px rgba(0,0,0,0.5); }
+        .modal-large { width:98vw; height:96vh; max-width:none; max-height:none; padding:20px; display:flex; flex-direction:column; }
+        #clientsModal .modal, #executionModal .modal { max-width:1000px; }
+        .client-table-wrap { margin-bottom:25px; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+        .client-table-title { background:var(--primary); color:white; padding:8px 15px; font-weight:700; font-size:0.9rem; }
+        #zoomContent { flex:1; width:100%; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-bottom:20px; }
+        .modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-shrink:0; }
+        .modal-title { font-size:1.4rem; font-weight:700; color:var(--text-primary); }
+        .modal-close { background:none; border:none; color:var(--text-secondary); font-size:1.5rem; cursor:pointer; }
+        .modal-close:hover { color:var(--primary); font-weight:bold; }
+        .line-chart-container { height:260px; width:100%; position:relative; margin-top:10px; flex-shrink:0; }
+        .chart-svg { width:100%; height:100%; overflow:visible; }
+        .axis-line { stroke:var(--border); stroke-width:1; }
+        .grid-line { stroke:var(--border); stroke-width:1; stroke-dasharray:4; opacity:0.5; }
+        .chart-line { fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+        .chart-area { fill-opacity:0.2; stroke:none; }
+        .area-ppto { fill:#81c784; }
+        .chart-dot { stroke-width:2; stroke:var(--bg-card); transition:r 0.2s; }
+        .chart-dot:hover { r:7; }
+        .line-2025 { stroke:#9fa8da; } .line-ppto { stroke:#81c784; } .line-real { stroke:#ffb74d; }
+        .dot-2025 { fill:#9fa8da; } .dot-ppto { fill:#81c784; } .dot-real { fill:#ffb74d; }
+        .chart-label { fill:var(--text-secondary); font-size:10px; text-anchor:middle; }
+        .tabs-container { margin-top:15px; }
+        .tabs-header { display:flex; gap:10px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:15px; }
+        .tab-btn { background:transparent; border:none; color:var(--text-secondary); font-size:0.9rem; font-weight:600; padding:5px 15px; cursor:pointer; position:relative; }
+        .tab-btn.active { color:var(--text-primary); }
+        .tab-btn.active::after { content:''; position:absolute; bottom:-11px; left:0; width:100%; height:2px; background:var(--primary); }
+        .tab-content { display:none; animation:fadeIn 0.3s; }
+        .tab-content.active { display:block; }
+        .sb-chart-svg rect { transition:all 0.3s; }
+        .sb-legend { display:flex; gap:15px; justify-content:center; margin-bottom:10px; flex-wrap:wrap; }
+        .sb-legend-item { display:flex; align-items:center; gap:5px; font-size:0.7rem; color:var(--text-secondary); }
+        .sb-legend-box { width:10px; height:10px; border-radius:2px; }
+        .sb-legend-line { width:15px; height:2px; }
+        .bar-segment { cursor:pointer; }
+        .bar-segment:hover rect { opacity:0.85; }
+        .bar-segment text.hover-label { opacity:0; transition:opacity 0.2s ease; pointer-events:none; }
+        .bar-segment:hover text.hover-label { opacity:1; }
+        ::-webkit-scrollbar { width:6px; height:6px; }
+        ::-webkit-scrollbar-track { background:transparent; }
+        ::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+        .empty-slide { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; color:var(--text-secondary); opacity:0.5; }
+        @media(max-width:768px){ .cols-3{grid-template-columns:1fr;} .cols-2{grid-template-columns:1fr;} .agenda-grid{grid-template-columns:repeat(2,1fr);} .slide{padding:20px;} }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <div class="nav-left">
+        <button class="nav-btn" onclick="toggleSidebar()">☰</button>
+        <span class="nav-logo">INFORME JUNTA 2026</span>
+        <select id="selMonth" onchange="changeMonth(this.value)">
+            <option value="0">Enero 2026</option><option value="1">Febrero 2026</option><option value="2">Marzo 2026</option><option value="3">Abril 2026</option>
+            <option value="4">Mayo 2026</option><option value="5">Junio 2026</option><option value="6">Julio 2026</option><option value="7">Agosto 2026</option>
+            <option value="8">Septiembre 2026</option><option value="9">Octubre 2026</option><option value="10">Noviembre 2026</option><option value="11">Diciembre 2026</option>
+        </select>
+    </div>
+    <div class="nav-right">
+        <span class="slide-counter" id="slideCounter">1 / 20</span>
+        <button class="nav-btn" onclick="prevSlide()">◀</button>
+        <button class="nav-btn" onclick="nextSlide()">▶</button>
+    </div>
+</div>
+
+<div class="sidebar-overlay" id="sbOverlay" onclick="toggleSidebar()"></div>
+<div class="sidebar" id="sidebar">
+    <div class="sb-section">
+        <div class="sb-title">General</div>
+        <div class="sb-item active" onclick="goSlide(0)" id="menu-0"><div class="sb-dot" style="background:#ff6f00"></div>Portada</div>
+    </div>
+    <div class="sb-section">
+        <div class="sb-title">Informe Comercial</div>
+        <div class="sb-item" onclick="goSlide(1)" id="menu-1"><div class="sb-dot" style="background:#ff6f00"></div>Resumen Comercial</div>
+        <div class="sb-item" onclick="goSlide(2)" id="menu-2"><div class="sb-dot" style="background:#e65100"></div>Ácido Sulfúrico</div>
+        <div class="sb-item" onclick="goSlide(3)" id="menu-3"><div class="sb-dot" style="background:#e65100"></div>Sulfúrico - Segmentos</div>
+        <div class="sb-item" onclick="goSlide(4)" id="menu-4"><div class="sb-dot" style="background:#1565c0"></div>Ácido Sulfónico</div>
+        <div class="sb-item" onclick="goSlide(5)" id="menu-5"><div class="sb-dot" style="background:#1565c0"></div>Sulfónico - Segmentos</div>
+        <div class="sb-item" onclick="goSlide(6)" id="menu-6"><div class="sb-dot" style="background:#2e7d32"></div>LESS</div>
+        <div class="sb-item" onclick="goSlide(7)" id="menu-7"><div class="sb-dot" style="background:#2e7d32"></div>LESS - Segmentos</div>
+    </div>
+    <div class="sb-section">
+        <div class="sb-title">Rentabilidad</div>
+        <div class="sb-item" onclick="goSlide(8)" id="menu-8"><div class="sb-dot" style="background:#9c27b0"></div>Utilidad Neta - QB+IBC</div>
+        <div class="sb-item" onclick="goSlide(9)" id="menu-9"><div class="sb-dot" style="background:#9c27b0"></div>Utilidad Neta - QC</div>
+        <div class="sb-item" onclick="goSlide(10)" id="menu-10"><div class="sb-dot" style="background:#9c27b0"></div>Utilidad Neta - ECO</div>
+        <div class="sb-item" onclick="goSlide(11)" id="menu-11"><div class="sb-dot" style="background:#9c27b0"></div>Utilidad Neta - Grupo</div>
+        <div class="sb-item" onclick="goSlide(12)" id="menu-12"><div class="sb-dot" style="background:#9c27b0"></div>E.R. México</div>
+    </div>
+    <div class="sb-section">
+        <div class="sb-title">Azufre</div>
+        <div class="sb-item" onclick="goSlide(13)" id="menu-13"><div class="sb-dot" style="background:#f9a825"></div>Inventario Azufre</div>
+    </div>
+    <div class="sb-section">
+        <div class="sb-title">Indicadores</div>
+        <div class="sb-item" onclick="goSlide(14)" id="menu-14"><div class="sb-dot" style="background:#00bcd4"></div>Obligaciones (Detalle)</div>
+        <div class="sb-item" onclick="goSlide(15)" id="menu-15"><div class="sb-dot" style="background:#00bcd4"></div>Obligaciones (Proy)</div>
+        <div class="sb-item" onclick="goSlide(16)" id="menu-16"><div class="sb-dot" style="background:#00bcd4"></div>Márgenes Brutos</div>
+        <div class="sb-item" onclick="goSlide(17)" id="menu-17"><div class="sb-dot" style="background:#00bcd4"></div>Capital de Trabajo</div>
+        <div class="sb-item" onclick="goSlide(18)" id="menu-18"><div class="sb-dot" style="background:#00bcd4"></div>Flujo de Caja</div>
+        <div class="sb-item" onclick="goSlide(19)" id="menu-19"><div class="sb-dot" style="background:#00bcd4"></div>Cartera</div>
+    </div>
+</div>
+
+<div class="modal-bg" id="trendModal"><div class="modal"><div class="modal-header"><h3 class="modal-title" id="modalTitle">Tendencia</h3><button class="modal-close" onclick="closeModal('trendModal')">×</button></div><div id="trendHint" style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:20px;"></div><div class="line-chart-container" id="chartContainer"></div><div class="g-legend" style="justify-content:flex-start; margin-top:15px;"><div class="gl-item"><div class="gl-box" style="background:#9fa8da;"></div> 2025</div><div class="gl-item"><div class="gl-box" style="background:#81c784;"></div> Ppto 2026 (Area)</div><div class="gl-item"><div class="gl-box" style="background:#ffb74d;"></div> Real 2026</div></div></div></div>
+<div class="modal-bg" id="clientsModal" style="z-index: 2500;"><div class="modal"><div class="modal-header"><h3 class="modal-title" id="clientsModalTitle">Detalle</h3><button class="modal-close" onclick="closeModal('clientsModal')">×</button></div><div id="clientsContent" style="overflow-y:auto; max-height:70vh;"></div></div></div>
+<div class="modal-bg" id="executionModal" style="z-index: 3000;"><div class="modal"><div class="modal-header"><h3 class="modal-title" id="executionModalTitle">Ejecución</h3><button class="modal-close" onclick="closeModal('executionModal')">×</button></div><div id="executionContent" style="overflow-y:auto; max-height:70vh;"></div></div></div>
+<div class="modal-bg" id="zoomModal"><div class="modal modal-large"><div class="modal-header"><h3 class="modal-title" id="zoomTitle">Detalle</h3><button class="modal-close" onclick="closeModal('zoomModal')">×</button></div><div id="zoomContent"></div></div></div>
+
+<div class="slides-wrapper" id="slidesContainer">
+
+    <!-- SLIDE 0: PORTADA -->
+    <div class="slide active" id="slide-0">
+        <div class="title-slide">
+            <h1>Informe Junta Directiva</h1><div class="subtitle" id="titleMonth">Enero 2026</div>
+            <div class="agenda-grid">
+                <div class="agenda-item" onclick="goSlide(1)"><div class="icon">📊</div><div class="label">Informe Comercial</div><div class="desc">Sulfúrico, Sulfónico, LESS</div></div>
+                <div class="agenda-item" onclick="goSlide(8)"><div class="icon">💰</div><div class="label">Rentabilidad</div><div class="desc">Utilidad Neta y México</div></div>
+                <div class="agenda-item" onclick="goSlide(13)"><div class="icon">🟡</div><div class="label">Azufre</div><div class="desc">Inventario y situación</div></div>
+                <div class="agenda-item" onclick="goSlide(14)"><div class="icon">🏦</div><div class="label">Obligaciones Financieras</div><div class="desc">Tasas y detalle</div></div>
+                <div class="agenda-item" onclick="goSlide(16)"><div class="icon">📈</div><div class="label">Indicadores de Gestión</div><div class="desc">Márgenes, WK, Cartera</div></div>
+                <div class="agenda-item" onclick="goSlide(19)"><div class="icon">📋</div><div class="label">Puntos Varios</div><div class="desc">Proyectos y aprobaciones</div></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- SLIDE 1: RESUMEN COMERCIAL -->
+    <div class="slide" id="slide-1">
+        <div class="section-header"><h2>📊 Informe Comercial <span class="badge" id="badgeMonth1">ENE 2026</span></h2><p>Resumen de volúmenes de venta - Todos los productos</p></div>
+        <div class="cards-grid cols-3" style="margin-bottom:20px;">
+            <div class="card"><div class="card-top-line" style="background:linear-gradient(90deg,#e65100,#ff9800)"></div><div class="card-label" style="margin-top:5px;">Ácido Sulfúrico</div><div class="card-value orange" id="kpi_sulf_real">7.523</div><div class="card-sub">Toneladas mes</div><div class="progress-bg"><div class="progress-fill" id="prog_sulf" style="width:103%;background:linear-gradient(90deg,#e65100,#ff9800)"></div></div><div class="progress-labels"><span>Real</span><span id="prog_sulf_lbl">103% del ppto</span></div></div>
+            <div class="card"><div class="card-top-line" style="background:linear-gradient(90deg,#1565c0,#42a5f5)"></div><div class="card-label" style="margin-top:5px;">Ácido Sulfónico</div><div class="card-value blue" id="kpi_sulfo_real">2.448</div><div class="card-sub">Toneladas mes</div><div class="progress-bg"><div class="progress-fill" id="prog_sulfo" style="width:117%;background:linear-gradient(90deg,#1565c0,#42a5f5)"></div></div><div class="progress-labels"><span>Real</span><span id="prog_sulfo_lbl">117% del ppto</span></div></div>
+            <div class="card"><div class="card-top-line" style="background:linear-gradient(90deg,#2e7d32,#66bb6a)"></div><div class="card-label" style="margin-top:5px;">LESS</div><div class="card-value green" id="kpi_less_real">1.049</div><div class="card-sub">Toneladas mes (equiv. 70%)</div><div class="progress-bg"><div class="progress-fill" id="prog_less" style="width:99%;background:linear-gradient(90deg,#2e7d32,#66bb6a)"></div></div><div class="progress-labels"><span>Real</span><span id="prog_less_lbl">99% del ppto</span></div></div>
+        </div>
+    </div>
+    
+    <!-- SLIDE 2: ACIDO SULFURICO -->
+    <div class="slide" id="slide-2">
+        <div class="section-header"><h2>🧪 Ácido Sulfúrico <span class="badge">ENE 2026</span></h2><p>Evolución General del Producto</p></div>
+        <div class="cards-grid cols-3" style="margin-bottom:20px;">
+            <div class="card"><div class="card-label">Año 2025</div><div class="card-value" style="color:var(--text-secondary)">7.842</div><div class="card-sub">Toneladas</div></div>
+            <div class="card"><div class="card-label">Presupuesto 2026</div><div class="card-value" style="color:#8c9eff">7.308</div><div class="card-sub">Toneladas</div></div>
+            <div class="card"><div class="card-label">Real 2026</div><div class="card-value orange">7.523</div><div class="card-sub">Toneladas</div></div>
+        </div>
+        <div class="cards-grid" style="grid-template-columns: 1fr;">
+            <div class="card">
+                <div class="chart-title">Comparativo de Volumen</div>
+                <div class="chart-layout" style="height: 240px; margin-bottom: 30px;">
+                    <div class="y-axis" style="justify-content: space-between; padding-bottom: 0px;"><span>8.000</span><span>6.000</span><span>4.000</span><span>2.000</span><span>0</span></div>
+                    <div class="bars">
+                        <div class="bar-col"><div class="bar" style="height:98.0%; background:#eeeeee; border:1px solid #e0e0e0;"><div class="bar-pct orange">96%</div><span class="bar-val">7.842</span></div><div class="bar-lbl">2025</div></div>
+                        <div class="bar-col"><div class="bar ppto" style="height:91.4%;"><div class="bar-pct green">103%</div><span class="bar-val">7.308</span></div><div class="bar-lbl">Ppto '26</div></div>
+                        <div class="bar-col"><div class="bar real" style="height:94.0%; background:linear-gradient(180deg,#fdd835,#f9a825);"><span class="bar-val">7.523</span></div><div class="bar-lbl">Real '26</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="chart-title" style="margin-bottom:10px;">Indicadores de Desempeño</div>
+                <div style="display:flex; flex-direction:row; gap:40px; align-items:flex-start; justify-content:space-between;">
+                    <div style="flex:1;"><div class="progress-labels"><span>Vs Año 2025</span><span class="orange">96%</span></div><div class="progress-bg"><div class="progress-fill" style="width:96%; background:#ff9800"></div></div><div style="font-size:0.7rem; color:var(--text-secondary); margin-top:4px;">Disminución del 4% en volumen YoY</div></div>
+                    <div style="flex:1;"><div class="progress-labels"><span>Vs Presupuesto</span><span class="green">103%</span></div><div class="progress-bg"><div class="progress-fill" style="width:103%; background:#00c853"></div></div><div style="font-size:0.7rem; color:var(--text-secondary); margin-top:4px;">Superación de la meta en 3%</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: SULFURICO SEGMENTOS -->
+    <div class="slide" id="slide-3">
+        <div class="section-header" style="align-items: center;">
+            <div><h2>🧪 Sulfúrico - Segmentos <span class="badge">ENE 2026</span></h2><p>Análisis de ventas por sector industrial</p></div>
+            <div class="toggle-switch"><button class="toggle-btn active" id="btn-sulf-ton" onclick="toggleSulfView('ton')">Toneladas</button><button class="toggle-btn" id="btn-sulf-ub" onclick="toggleSulfView('ub')">Utilidad Bruta</button></div>
+        </div>
+        <div id="view-sulf-ton">
+            <div class="card" style="margin-bottom:20px; cursor: pointer;" onclick="openChartModal('chart-s3', 'Sulfúrico - Detalle por Sector')">
+                <div class="zoom-hint">🔍 Clic para ampliar</div><div class="chart-title" style="text-align:center;">Sulfúrico Toneladas Acumuladas a ENERO 2026 - Cumpli. 103%</div>
+                <div class="grouped-container" id="chart-s3">
+                    <div class="y-axis" style="justify-content: space-between; padding-bottom: 0px;"><span>2.000</span><span>1.500</span><span>1.000</span><span>500</span><span>0</span></div>
+                    <div class="grouped-chart">
+                        <div class="group"><div class="gb y25" style="height:80%;"><span class="gb-pct">96%</span><span class="gb-val">1.613</span></div><div class="gb pp" style="height:78%;"><span class="gb-pct">100%</span><span class="gb-val">1.559</span></div><div class="gb re" style="height:77.7%;"><span class="gb-val">1.554</span></div><div class="group-lbl">Cítrico</div></div>
+                        <div class="group"><div class="gb y25" style="height:65%;"><span class="gb-pct">80%</span><span class="gb-val">1.311</span></div><div class="gb pp" style="height:57%;"><span class="gb-pct">92%</span><span class="gb-val">1.148</span></div><div class="gb re" style="height:52%;"><span class="gb-val">1.051</span></div><div class="group-lbl">Trat. aguas</div></div>
+                        <div class="group"><div class="gb y25" style="height:66%;"><span class="gb-pct">80%</span><span class="gb-val">1.324</span></div><div class="gb pp" style="height:61%;"><span class="gb-pct">86%</span><span class="gb-val">1.235</span></div><div class="gb re" style="height:53%;"><span class="gb-val">1062</span></div><div class="group-lbl">Surfactantes</div></div>
+                        <div class="group"><div class="gb y25" style="height:44%;"><span class="gb-pct">117%</span><span class="gb-val">891</span></div><div class="gb pp" style="height:44%;"><span class="gb-pct">118%</span><span class="gb-val">881</span></div><div class="gb re" style="height:52%;"><span class="gb-val">1.042</span></div><div class="group-lbl">Baterías</div></div>
+                        <div class="group"><div class="gb y25" style="height:72%;"><span class="gb-pct">112%</span><span class="gb-val">1.449</span></div><div class="gb pp" style="height:73%;"><span class="gb-pct">110%</span><span class="gb-val">1.469</span></div><div class="gb re" style="height:81%;"><span class="gb-val">1.623</span></div><div class="group-lbl">Agro químicos</div></div>
+                        <div class="group"><div class="gb y25" style="height:28%;"><span class="gb-pct">102%</span><span class="gb-val">571</span></div><div class="gb pp" style="height:21%;"><span class="gb-pct">134%</span><span class="gb-val">436</span></div><div class="gb re" style="height:29%;"><span class="gb-val">582</span></div><div class="group-lbl">Bio combus.</div></div>
+                        <div class="group"><div class="gb y25" style="height:34%;"><span class="gb-pct">89%</span><span class="gb-val">683</span></div><div class="gb pp" style="height:28%;"><span class="gb-pct">105%</span><span class="gb-val">579</span></div><div class="gb re" style="height:30%;"><span class="gb-val">610</span></div><div class="group-lbl">Los demás</div></div>
+                    </div>
+                </div>
+                <div class="g-legend"><div class="gl-item"><div class="gl-box" style="background:#9fa8da; border:1px solid #7986cb;"></div> 2025</div><div class="gl-item"><div class="gl-box" style="background:#a5d6a7; border:1px solid #81c784;"></div> Ppto 2026</div><div class="gl-item"><div class="gl-box" style="background:#ffcc80; border:1px solid #ffb74d;"></div> Real 2026</div></div>
+            </div>
+            <div class="table-wrap" style="margin-top:0;">
+                <div class="table-title">Detalle por Sector (Clic para ver tendencias 📉)</div>
+                <table>
+                    <thead><tr><th style="text-align:left;">Sectores</th><th>Real 25</th><th>Ppto 26</th><th>Real 26</th><th>Var YoY</th><th>Cumpl.</th></tr></thead>
+                    <tbody>
+                        <tr class="clickable" onclick="showTrend('Agro químicos')"><td>Agro químicos</td><td>1.449</td><td>1.469</td><td style="font-weight:700;">1.623</td><td class="green">112%</td><td class="green">110%</td></tr>
+                        <tr class="clickable" onclick="showTrend('Citrico')"><td>Cítrico</td><td>1.613</td><td>1.559</td><td>1.554</td><td class="orange">96%</td><td class="green">100%</td></tr>
+                        <tr class="clickable" onclick="showTrend('Baterías')"><td>Baterías</td><td>891</td><td>881</td><td>1.042</td><td class="green">117%</td><td class="green">118%</td></tr>
+                        <tr class="clickable" onclick="showTrend('Trat. Aguas')"><td>Trat. aguas</td><td>1.311</td><td>1.148</td><td>1.051</td><td class="red">80%</td><td class="orange">92%</td></tr>
+                        <tr class="clickable" onclick="showTrend('Surfactantes')"><td>Surfactantes</td><td>1.324</td><td>1.235</td><td>1.062</td><td class="red">80%</td><td class="red">86%</td></tr>
+                        <tr class="clickable" onclick="showTrend('SULF_LosDemas')"><td>Los demás</td><td>683</td><td>579</td><td>610</td><td class="orange">89%</td><td class="green">105%</td></tr>
+                        <tr class="clickable" onclick="showTrend('Biocombustibles')"><td>Biocombustibles</td><td>571</td><td>436</td><td>582</td><td class="green">102%</td><td class="green">134%</td></tr>
+                        <tr class="total-row"><td>RESUMEN</td><td>7.842</td><td>7.308</td><td>7.523</td><td>96%</td><td>103%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div id="view-sulf-ub" style="display:none;">
+            <div class="card" style="margin-bottom:20px; cursor: pointer;" onclick="openChartModal('chart-s3-ub', 'Sulfúrico Utilidad Bruta - Detalle por Sector')">
+                <div class="zoom-hint">🔍 Clic para ampliar</div><div class="chart-title" style="text-align:center;">Sulfúrico Utilidad Bruta Acumulada a ENERO 2026 - Cumpli. 118%</div>
+                <div class="grouped-container" id="chart-s3-ub">
+                    <div class="y-axis" style="justify-content: space-between; padding-bottom: 0px;"><span>1.000</span><span>750</span><span>500</span><span>250</span><span>0</span></div>
+                    <div class="grouped-chart">
+                        <div class="group"><div class="gb y25" style="height:48.8%;"><span class="gb-pct">173%</span><span class="gb-val">$488</span></div><div class="gb pp" style="height:68.5%;"><span class="gb-pct">123%</span><span class="gb-val">$685</span></div><div class="gb re" style="height:84.3%;"><span class="gb-val">$843</span></div><div class="group-lbl">Cítrico</div></div>
+                        <div class="group"><div class="gb y25" style="height:23.5%;"><span class="gb-pct">61%</span><span class="gb-val">$235</span></div><div class="gb pp" style="height:15.5%;"><span class="gb-pct">93%</span><span class="gb-val">$155</span></div><div class="gb re" style="height:14.4%;"><span class="gb-val">$144</span></div><div class="group-lbl">Trat. aguas</div></div>
+                        <div class="group"><div class="gb y25" style="height:56.3%;"><span class="gb-pct">60%</span><span class="gb-val">$563</span></div><div class="gb pp" style="height:36.2%;"><span class="gb-pct">93%</span><span class="gb-val">$362</span></div><div class="gb re" style="height:33.5%;"><span class="gb-val">$335</span></div><div class="group-lbl">Surfactantes</div></div>
+                        <div class="group"><div class="gb y25" style="height:47.8%;"><span class="gb-pct">143%</span><span class="gb-val">$478</span></div><div class="gb pp" style="height:51.6%;"><span class="gb-pct">133%</span><span class="gb-val">$516</span></div><div class="gb re" style="height:68.6%;"><span class="gb-val">$686</span></div><div class="group-lbl">Baterías</div></div>
+                        <div class="group"><div class="gb y25" style="height:35.1%;"><span class="gb-pct">120%</span><span class="gb-val">$351</span></div><div class="gb pp" style="height:42.7%;"><span class="gb-pct">98%</span><span class="gb-val">$427</span></div><div class="gb re" style="height:42.0%;"><span class="gb-val">$420</span></div><div class="group-lbl">Agro químicos</div></div>
+                        <div class="group"><div class="gb y25" style="height:28.0%;"><span class="gb-pct">126%</span><span class="gb-val">$280</span></div><div class="gb pp" style="height:22.4%;"><span class="gb-pct">158%</span><span class="gb-val">$224</span></div><div class="gb re" style="height:35.4%;"><span class="gb-val">$354</span></div><div class="group-lbl">Bio combus.</div></div>
+                        <div class="group"><div class="gb y25" style="height:36.9%;"><span class="gb-pct">88%</span><span class="gb-val">$369</span></div><div class="gb pp" style="height:26.1%;"><span class="gb-pct">124%</span><span class="gb-val">$261</span></div><div class="gb re" style="height:32.4%;"><span class="gb-val">$324</span></div><div class="group-lbl">Los demás</div></div>
+                    </div>
+                </div>
+                <div class="g-legend"><div class="gl-item"><div class="gl-box" style="background:#9fa8da; border:1px solid #7986cb;"></div> 2025</div><div class="gl-item"><div class="gl-box" style="background:#a5d6a7; border:1px solid #81c784;"></div> Ppto 2026</div><div class="gl-item"><div class="gl-box" style="background:#ffcc80; border:1px solid #ffb74d;"></div> Real 2026</div></div>
+            </div>
+            <div class="table-wrap" style="margin-top:0;">
+                <div class="table-title">Detalle Utilidad Bruta por Sector (Millones $)</div>
+                <table>
+                    <thead><tr><th style="text-align:left;">Sectores</th><th>AÑO ANTERIOR 2025</th><th>PRESUPUESTO 2026</th><th>REAL 2026</th><th>% var 2026 Vs 2025</th><th>% cumplimp Vs Presupuesto</th></tr></thead>
+                    <tbody>
+                        <tr class="clickable" onclick="showTrend('Citrico')"><td>Cítrico</td><td style="color:var(--text-secondary)">$488</td><td>$685</td><td style="font-weight:700;">$843</td><td class="green">173%</td><td class="green">123%</td></tr>
+                        <tr class="clickable" onclick="showTrend('Trat. Aguas')"><td>Trat. aguas</td><td style="color:var(--text-secondary)">$235</td><td>$155</td><td style="font-weight:700;">$144</td><td class="red">61%</td><td class="orange">93%</td></tr>
+                        <tr class="clickable" onclick="showTrend('Surfactantes')"><td>Surfactantes</td><td style="color:var(--text-secondary)">$563</td><td>$362</td><td style="font-weight:700;">$335</td><td class="red">60%</td><td class="orange">93%</td></tr>
+                        <tr class="clickable" onclick="showTrend('Baterías')"><td>Baterías</td><td style="color:var(--text-secondary)">$478</td><td>$516</td><td style="font-weight:700;">$686</td><td class="green">143%</td><td class="green">133%</td></tr>
+                        <tr class="clickable" onclick="showTrend('Agro químicos')"><td>Agro químicos</td><td style="color:var(--text-secondary)">$351</td><td>$427</td><td style="font-weight:700;">$420</td><td class="green">120%</td><td class="orange">98%</td></tr>
+                        <tr class="clickable" onclick="showTrend('Biocombustibles')"><td>Biocombustibles</td><td style="color:var(--text-secondary)">$280</td><td>$224</td><td style="font-weight:700;">$354</td><td class="green">126%</td><td class="green">158%</td></tr>
+                        <tr class="clickable" onclick="showTrend('SULF_LosDemas')"><td>Los demás</td><td style="color:var(--text-secondary)">$369</td><td>$261</td><td style="font-weight:700;">$324</td><td class="red">88%</td><td class="green">124%</td></tr>
+                        <tr class="total-row"><td>Total</td><td>$2.765</td><td>$2.632</td><td>$3.107</td><td class="green">112%</td><td class="green">118%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: ACIDO SULFONICO -->
+    <div class="slide" id="slide-4">
+        <div class="section-header"><h2>🧪 Ácido Sulfónico (LAS) <span class="badge">ENE 2026</span></h2><p>Evolución General del Producto</p></div>
+        <div class="cards-grid cols-3" style="margin-bottom:20px;">
+            <div class="card"><div class="card-label">Año 2025</div><div class="card-value" style="color:var(--text-secondary)">2.115</div><div class="card-sub">Toneladas</div></div>
+            <div class="card"><div class="card-label">Presupuesto 2026</div><div class="card-value" style="color:#8c9eff">2.099</div><div class="card-sub">Toneladas</div></div>
+            <div class="card"><div class="card-label">Real 2026</div><div class="card-value blue">2.448</div><div class="card-sub">Toneladas</div></div>
+        </div>
+        <div class="cards-grid" style="grid-template-columns: 1fr;">
+            <div class="card">
+                <div class="chart-title">Comparativo de Volumen</div>
+                <div class="chart-layout" style="height: 240px; margin-bottom: 30px;">
+                    <div class="y-axis" style="justify-content: space-between; padding-bottom: 0px;"><span>3.000</span><span>2.250</span><span>1.500</span><span>750</span><span>0</span></div>
+                    <div class="bars">
+                        <div class="bar-col"><div class="bar" style="height:70.5%; background:#eeeeee; border:1px solid #e0e0e0;"><div class="bar-pct green">116%</div><span class="bar-val">2.115</span></div><div class="bar-lbl">2025</div></div>
+                        <div class="bar-col"><div class="bar ppto" style="height:70.0%;"><div class="bar-pct green">117%</div><span class="bar-val">2.099</span></div><div class="bar-lbl">Ppto '26</div></div>
+                        <div class="bar-col"><div class="bar real" style="height:81.6%; background:linear-gradient(180deg,#1565c0,#42a5f5);"><span class="bar-val">2.448</span></div><div class="bar-lbl">Real '26</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="chart-title" style="margin-bottom:10px;">Indicadores de Desempeño</div>
+                <div style="display:flex; flex-direction:row; gap:40px; align-items:flex-start; justify-content:space-between;">
+                    <div style="flex:1;"><div class="progress-labels"><span>Vs Año 2025</span><span class="green">116%</span></div><div class="progress-bg"><div class="progress-fill" style="width:100%; background:#00c853"></div></div><div style="font-size:0.7rem; color:var(--text-secondary); margin-top:4px;">Crecimiento del 16% en volumen YoY</div></div>
+                    <div style="flex:1;"><div class="progress-labels"><span>Vs Presupuesto</span><span class="green">117%</span></div><div class="progress-bg"><div class="progress-fill" style="width:100%; background:#00c853"></div></div><div style="font-size:0.7rem; color:var(--text-secondary); margin-top:4px;">Superación de la meta en un 17%</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: SULFONICO CLIENTES -->
+    <div class="slide" id="slide-5">
+        <div class="section-header" style="align-items: center;">
+            <div><h2>🧪 Sulfónico - Clientes <span class="badge">ENE 2026</span></h2><p>Análisis de ventas por cliente principal</p></div>
+            <div class="toggle-switch"><button class="toggle-btn active" id="btn-las-ton" onclick="toggleLasView('ton')">Toneladas</button><button class="toggle-btn" id="btn-las-ub" onclick="toggleLasView('ub')">Utilidad Bruta</button></div>
+        </div>
+        <div id="view-las-ton">
+            <div class="card" style="margin-bottom:20px; cursor: pointer;" onclick="openChartModal('chart-s5', 'Sulfónico - Detalle por Cliente')">
+                <div class="zoom-hint">🔍 Clic para ampliar</div><div class="chart-title" style="text-align:center;">LAS Ton. Acumuladas a ENERO 2026 - Cumpli. 117%</div>
+                <div class="grouped-container" id="chart-s5">
+                    <div class="y-axis" style="justify-content: space-between; padding-bottom: 0px;"><span>600</span><span>450</span><span>300</span><span>150</span><span>0</span></div>
+                    <div class="grouped-chart">
+                        <div class="group"><div class="gb y25" style="height:86%;"><span class="gb-pct">107%</span><span class="gb-val">520</span></div><div class="gb pp" style="height:50%;"><span class="gb-pct">184%</span><span class="gb-val">300</span></div><div class="gb re" style="height:92%;"><span class="gb-val">553</span></div><div class="group-lbl">Unilever</div></div>
+                        <div class="group"><div class="gb y25" style="height:20%;"><span class="gb-pct">388%</span><span class="gb-val">124</span></div><div class="gb pp" style="height:58%;"><span class="gb-pct">136%</span><span class="gb-val">352</span></div><div class="gb re" style="height:79%;"><span class="gb-val">479</span></div><div class="group-lbl">La Fabril</div></div>
+                        <div class="group"><div class="gb y25" style="height:57%;"><span class="gb-pct">108%</span><span class="gb-val">343</span></div><div class="gb pp" style="height:60%;"><span class="gb-pct">103%</span><span class="gb-val">360</span></div><div class="gb re" style="height:62%;"><span class="gb-val">372</span></div><div class="group-lbl">Colgate</div></div>
+                        <div class="group"><div class="gb y25" style="height:54%;"><span class="gb-pct">102%</span><span class="gb-val">329</span></div><div class="gb pp" style="height:66%;"><span class="gb-pct">84%</span><span class="gb-val">398</span></div><div class="gb re" style="height:55%;"><span class="gb-val">335</span></div><div class="group-lbl">Venezuela</div></div>
+                        <div class="group"><div class="gb y25" style="height:45%;"><span class="gb-pct">113%</span><span class="gb-val">273</span></div><div class="gb pp" style="height:45%;"><span class="gb-pct">113%</span><span class="gb-val">272</span></div><div class="gb re" style="height:51%;"><span class="gb-val">308</span></div><div class="group-lbl">Azul K</div></div>
+                        <div class="group"><div class="gb y25" style="height:17%;"><span class="gb-pct">65%</span><span class="gb-val">104</span></div><div class="gb pp" style="height:19%;"><span class="gb-pct">58%</span><span class="gb-val">116</span></div><div class="gb re" style="height:11%;"><span class="gb-val">68</span></div><div class="group-lbl">Distribuid.</div></div>
+                        <div class="group"><div class="gb y25" style="height:70%;"><span class="gb-pct">78%</span><span class="gb-val">423</span></div><div class="gb pp" style="height:50%;"><span class="gb-pct">109%</span><span class="gb-val">301</span></div><div class="gb re" style="height:54%;"><span class="gb-val">328</span></div><div class="group-lbl">Los demás</div></div>
+                    </div>
+                </div>
+                <div class="g-legend"><div class="gl-item"><div class="gl-box" style="background:#9fa8da; border:1px solid #7986cb;"></div> 2025</div><div class="gl-item"><div class="gl-box" style="background:#a5d6a7; border:1px solid #81c784;"></div> Ppto 2026</div><div class="gl-item"><div class="gl-box" style="background:#ffcc80; border:1px solid #ffb74d;"></div> Real 2026</div></div>
+            </div>
+            <div class="table-wrap" style="margin-top:0;">
+                <div class="table-title">Detalle por Cliente (Clic para ver tendencias 📉)</div>
+                <table>
+                    <thead><tr><th style="text-align:left;">Cliente</th><th>Real 25</th><th>Ppto 26</th><th>Real 26</th><th>Var YoY</th><th>Cumpl.</th></tr></thead>
+                    <tbody>
+                        <tr class="clickable" onclick="showTrend('Unilever')"><td>Unilever</td><td>520</td><td>300</td><td style="font-weight:700;">553</td><td class="green">107%</td><td class="green">184%</td></tr>
+                        <tr class="clickable" onclick="showTrend('La Fabril')"><td>La Fabril</td><td>124</td><td>352</td><td style="font-weight:700;">479</td><td class="green">388%</td><td class="green">136%</td></tr>
+                        <tr class="clickable" onclick="showTrend('Colgate')"><td>Colgate</td><td>343</td><td>360</td><td style="font-weight:700;">372</td><td class="green">108%</td><td class="green">103%</td></tr>
+                        <tr class="clickable" onclick="showTrend('Venezuela')"><td>Venezuela</td><td>329</td><td>398</td><td style="font-weight:700;">335</td><td class="green">102%</td><td class="red">84%</td></tr>
+                        <tr class="clickable" onclick="showTrend('LAS_LosDemas')"><td>Los demás</td><td>423</td><td>301</td><td style="font-weight:700;">328</td><td class="red">78%</td><td class="green">109%</td></tr>
+                        <tr class="total-row"><td>TOTAL</td><td>2.115</td><td>2.099</td><td>2.448</td><td>116%</td><td>117%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div id="view-las-ub" style="display:none;">
+            <div class="card" style="margin-bottom:20px; cursor: pointer;" onclick="openChartModal('chart-s5-ub', 'Sulfónico Utilidad Bruta - Detalle por Cliente')">
+                <div class="zoom-hint">🔍 Clic para ampliar</div><div class="chart-title" style="text-align:center;">LAS Utilidad Bruta Acumulada a ENERO 2026 - Cumpli. 96%</div>
+                <div class="grouped-container" id="chart-s5-ub">
+                    <div class="y-axis" style="justify-content: space-between; padding-bottom: 0px;"><span>800</span><span>600</span><span>400</span><span>200</span><span>0</span></div>
+                    <div class="grouped-chart">
+                        <div class="group"><div class="gb y25" style="height:67.5%;"><span class="gb-pct">130%</span><span class="gb-val">$540</span></div><div class="gb pp" style="height:40.5%;"><span class="gb-pct">216%</span><span class="gb-val">$324</span></div><div class="gb re" style="height:87.6%;"><span class="gb-val">$701</span></div><div class="group-lbl">Unilever</div></div>
+                        <div class="group"><div class="gb y25" style="height:9.9%;"><span class="gb-pct">218%</span><span class="gb-val">$79</span></div><div class="gb pp" style="height:16.4%;"><span class="gb-pct">131%</span><span class="gb-val">$131</span></div><div class="gb re" style="height:21.5%;"><span class="gb-val">$172</span></div><div class="group-lbl">Colgate</div></div>
+                        <div class="group"><div class="gb y25" style="height:31.4%;"><span class="gb-pct">91%</span><span class="gb-val">$251</span></div><div class="gb pp" style="height:43.8%;"><span class="gb-pct">65%</span><span class="gb-val">$350</span></div><div class="gb re" style="height:28.6%;"><span class="gb-val">$229</span></div><div class="group-lbl">Venezuela</div></div>
+                        <div class="group"><div class="gb y25" style="height:5.9%;"><span class="gb-pct">248%</span><span class="gb-val">$47</span></div><div class="gb pp" style="height:10.6%;"><span class="gb-pct">135%</span><span class="gb-val">$85</span></div><div class="gb re" style="height:14.4%;"><span class="gb-val">$115</span></div><div class="group-lbl">Azul K</div></div>
+                        <div class="group"><div class="gb y25" style="height:17.1%;"><span class="gb-pct">19%</span><span class="gb-val">$137</span></div><div class="gb pp" style="height:43.9%;"><span class="gb-pct">7%</span><span class="gb-val">$351</span></div><div class="gb re" style="height:3.3%;"><span class="gb-val">$26</span></div><div class="group-lbl">La Fabril</div></div>
+                        <div class="group"><div class="gb y25" style="height:10.6%;"><span class="gb-pct">48%</span><span class="gb-val">$85</span></div><div class="gb pp" style="height:7.9%;"><span class="gb-pct">64%</span><span class="gb-val">$63</span></div><div class="gb re" style="height:5.1%;"><span class="gb-val">$41</span></div><div class="group-lbl">Distribuid.</div></div>
+                        <div class="group"><div class="gb y25" style="height:33.8%;"><span class="gb-pct">100%</span><span class="gb-val">$270</span></div><div class="gb pp" style="height:39.6%;"><span class="gb-pct">86%</span><span class="gb-val">$317</span></div><div class="gb re" style="height:33.9%;"><span class="gb-val">$271</span></div><div class="group-lbl">Los demás</div></div>
+                    </div>
+                </div>
+                <div class="g-legend"><div class="gl-item"><div class="gl-box" style="background:#9fa8da; border:1px solid #7986cb;"></div> 2025</div><div class="gl-item"><div class="gl-box" style="background:#a5d6a7; border:1px solid #81c784;"></div> Ppto 2026</div><div class="gl-item"><div class="gl-box" style="background:#ffcc80; border:1px solid #ffb74d;"></div> Real 2026</div></div>
+            </div>
+            <div class="table-wrap" style="margin-top:0;">
+                <div class="table-title">Detalle Utilidad Bruta por Cliente (Millones $)</div>
+                <table>
+                    <thead><tr><th style="text-align:left;">Cliente</th><th>Real 25</th><th>Ppto 26</th><th>Real 26</th><th>Var YoY</th><th>Cumpl.</th></tr></thead>
+                    <tbody>
+                        <tr class="clickable" onclick="showTrend('Unilever')"><td>Unilever</td><td>$540</td><td>$324</td><td style="font-weight:700;">$701</td><td class="green">130%</td><td class="green">216%</td></tr>
+                        <tr class="clickable" onclick="showTrend('Colgate')"><td>Colgate</td><td>$79</td><td>$131</td><td style="font-weight:700;">$172</td><td class="green">218%</td><td class="green">131%</td></tr>
+                        <tr class="clickable" onclick="showTrend('Venezuela')"><td>Venezuela</td><td>$251</td><td>$350</td><td style="font-weight:700;">$229</td><td class="orange">91%</td><td class="red">65%</td></tr>
+                        <tr class="clickable" onclick="showTrend('Azul K')"><td>Azul K</td><td>$47</td><td>$85</td><td style="font-weight:700;">$115</td><td class="green">248%</td><td class="green">135%</td></tr>
+                        <tr class="clickable" onclick="showTrend('La Fabril')"><td>La Fabril</td><td>$137</td><td>$351</td><td style="font-weight:700;">$26</td><td class="red">19%</td><td class="red">7%</td></tr>
+                        <tr class="clickable" onclick="showTrend('Distribuidores')"><td>Distribuid.</td><td>$85</td><td>$63</td><td style="font-weight:700;">$41</td><td class="red">48%</td><td class="red">64%</td></tr>
+                        <tr><td>Spot</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+                        <tr class="clickable" onclick="showTrend('LAS_LosDemas')"><td>Los demás</td><td>$270</td><td>$317</td><td style="font-weight:700;">$271</td><td class="green">100%</td><td class="red">86%</td></tr>
+                        <tr class="total-row"><td>TOTAL</td><td>$1.407</td><td>$1.623</td><td>$1.555</td><td class="green">110%</td><td class="orange">96%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: LESS -->
+    <div class="slide" id="slide-6">
+        <div class="section-header"><h2>🧪 LESS (Sulphex) <span class="badge">ENE 2026</span></h2><p>Evolución General del Producto</p></div>
+        <div class="cards-grid cols-3" style="margin-bottom:20px;">
+            <div class="card"><div class="card-label">Año 2025</div><div class="card-value" style="color:var(--text-secondary)">1.162</div><div class="card-sub">Toneladas</div></div>
+            <div class="card"><div class="card-label">Presupuesto 2026</div><div class="card-value" style="color:#8c9eff">1.061</div><div class="card-sub">Toneladas</div></div>
+            <div class="card"><div class="card-label">Real 2026</div><div class="card-value green">1.049</div><div class="card-sub">Toneladas</div></div>
+        </div>
+        <div class="cards-grid" style="grid-template-columns: 1fr;">
+            <div class="card">
+                <div class="chart-title">Comparativo de Volumen</div>
+                <div class="chart-layout" style="height: 240px; margin-bottom: 30px;">
+                    <div class="y-axis" style="justify-content: space-between; padding-bottom: 0px;"><span>1.200</span><span>900</span><span>600</span><span>300</span><span>0</span></div>
+                    <div class="bars">
+                        <div class="bar-col"><div class="bar" style="height:96.8%; background:#eeeeee; border:1px solid #e0e0e0;"><div class="bar-pct red">90%</div><span class="bar-val">1.162</span></div><div class="bar-lbl">2025</div></div>
+                        <div class="bar-col"><div class="bar ppto" style="height:88.4%;"><div class="bar-pct green">99%</div><span class="bar-val">1.061</span></div><div class="bar-lbl">Ppto '26</div></div>
+                        <div class="bar-col"><div class="bar real" style="height:87.4%; background:linear-gradient(180deg,#2e7d32,#66bb6a);"><span class="bar-val">1.049</span></div><div class="bar-lbl">Real '26</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="chart-title" style="margin-bottom:10px;">Indicadores de Desempeño</div>
+                <div style="display:flex; flex-direction:row; gap:40px; align-items:flex-start; justify-content:space-between;">
+                    <div style="flex:1;"><div class="progress-labels"><span>Vs Año 2025</span><span class="red">90%</span></div><div class="progress-bg"><div class="progress-fill" style="width:90%; background:#d50000"></div></div><div style="font-size:0.7rem; color:var(--text-secondary); margin-top:4px;">Disminución del 10% en volumen YoY</div></div>
+                    <div style="flex:1;"><div class="progress-labels"><span>Vs Presupuesto</span><span class="green">99%</span></div><div class="progress-bg"><div class="progress-fill" style="width:99%; background:#00c853"></div></div><div style="font-size:0.7rem; color:var(--text-secondary); margin-top:4px;">Cumplimiento casi total de la meta</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: LESS CLIENTES -->
+    <div class="slide" id="slide-7">
+        <div class="section-header" style="align-items: center;">
+            <div><h2>🧪 LESS - Clientes <span class="badge">ENE 2026</span></h2><p>Análisis de ventas por cliente principal</p></div>
+            <div class="toggle-switch"><button class="toggle-btn active" id="btn-less-ton" onclick="toggleLessView('ton')">Toneladas</button><button class="toggle-btn" id="btn-less-ub" onclick="toggleLessView('ub')">Utilidad Bruta</button></div>
+        </div>
+        <div id="view-less-ton">
+            <div class="card" style="margin-bottom:20px; cursor: pointer;" onclick="openChartModal('chart-s7', 'LESS - Detalle por Cliente')">
+                <div class="zoom-hint">🔍 Clic para ampliar</div><div class="chart-title" style="text-align:center;">LESS Ton. Acumuladas a ENERO 2026 - Cumpli. 99%</div>
+                <div class="grouped-container" id="chart-s7">
+                    <div class="y-axis" style="justify-content: space-between; padding-bottom: 0px;"><span>450</span><span>300</span><span>150</span><span>0</span></div>
+                    <div class="grouped-chart">
+                        <div class="group"><div class="gb y25" style="height:86%;"><span class="gb-pct">108%</span><span class="gb-val">389</span></div><div class="gb pp" style="height:79%;"><span class="gb-pct">117%</span><span class="gb-val">357</span></div><div class="gb re" style="height:93%;"><span class="gb-val">418</span></div><div class="group-lbl">Unilever</div></div>
+                        <div class="group"><div class="gb y25" style="height:15%;"><span class="gb-pct">191%</span><span class="gb-val">68</span></div><div class="gb pp" style="height:26%;"><span class="gb-pct">111%</span><span class="gb-val">117</span></div><div class="gb re" style="height:28%;"><span class="gb-val">129</span></div><div class="group-lbl">Brinsa</div></div>
+                        <div class="group"><div class="gb y25" style="height:29%;"><span class="gb-pct">93%</span><span class="gb-val">132</span></div><div class="gb pp" style="height:16%;"><span class="gb-pct">163%</span><span class="gb-val">75</span></div><div class="gb re" style="height:27%;"><span class="gb-val">123</span></div><div class="group-lbl">Colgate</div></div>
+                        <div class="group"><div class="gb y25" style="height:11%;"><span class="gb-pct">0%</span><span class="gb-val">52</span></div><div class="gb pp" style="height:13%;"><span class="gb-pct">0%</span><span class="gb-val">60</span></div><div class="gb re" style="height:0%;"><span class="gb-val">-</span></div><div class="group-lbl">Gradezco</div></div>
+                        <div class="group"><div class="gb y25" style="height:17%;"><span class="gb-pct">170%</span><span class="gb-val">80</span></div><div class="gb pp" style="height:42%;"><span class="gb-pct">71%</span><span class="gb-val">191</span></div><div class="gb re" style="height:30%;"><span class="gb-val">136</span></div><div class="group-lbl">Eterna</div></div>
+                        <div class="group"><div class="gb y25" style="height:9%;"><span class="gb-pct">19%</span><span class="gb-val">43</span></div><div class="gb pp" style="height:1%;"><span class="gb-pct">154%</span><span class="gb-val">5</span></div><div class="gb re" style="height:2%;"><span class="gb-val">8</span></div><div class="group-lbl">Spot</div></div>
+                        <div class="group"><div class="gb y25" style="height:88%;"><span class="gb-pct">59%</span><span class="gb-val">399</span></div><div class="gb pp" style="height:56%;"><span class="gb-pct">92%</span><span class="gb-val">255</span></div><div class="gb re" style="height:52%;"><span class="gb-val">235</span></div><div class="group-lbl">Los demás</div></div>
+                    </div>
+                </div>
+                <div class="g-legend"><div class="gl-item"><div class="gl-box" style="background:#9fa8da; border:1px solid #7986cb;"></div> 2025</div><div class="gl-item"><div class="gl-box" style="background:#a5d6a7; border:1px solid #81c784;"></div> Ppto 2026</div><div class="gl-item"><div class="gl-box" style="background:#ffcc80; border:1px solid #ffb74d;"></div> Real 2026</div></div>
+            </div>
+            <div class="table-wrap" style="margin-top:0;">
+                <div class="table-title">Detalle por Cliente (Clic para ver tendencias 📉)</div>
+                <table>
+                    <thead><tr><th style="text-align:left;">Clientes</th><th>Real '25</th><th>Ppto '26</th><th>Real '26</th><th>Var YoY</th><th>Cumpl.</th></tr></thead>
+                    <tbody>
+                        <tr class="clickable" onclick="showTrend('LESS_Unilever')"><td>Unilever</td><td>389</td><td>357</td><td style="font-weight:700;">418</td><td class="green">108%</td><td class="green">117%</td></tr>
+                        <tr class="clickable" onclick="showTrend('LESS_Brinsa')"><td>Brinsa</td><td>68</td><td>117</td><td style="font-weight:700;">129</td><td class="green">191%</td><td class="green">111%</td></tr>
+                        <tr class="clickable" onclick="showTrend('LESS_Colgate')"><td>Colgate</td><td>132</td><td>75</td><td style="font-weight:700;">123</td><td class="red">93%</td><td class="green">163%</td></tr>
+                        <tr class="clickable" onclick="showTrend('LESS_Gradezco')"><td>Gradezco</td><td>52</td><td>60</td><td style="font-weight:700;">-</td><td class="red">0%</td><td class="red">0%</td></tr>
+                        <tr class="clickable" onclick="showTrend('LESS_Eterna')"><td>Eterna</td><td>80</td><td>191</td><td style="font-weight:700;">136</td><td class="green">170%</td><td class="red">71%</td></tr>
+                        <tr><td>Spot</td><td>43</td><td>5</td><td style="font-weight:700;">8</td><td class="red">19%</td><td class="green">154%</td></tr>
+                        <tr class="clickable" onclick="showTrend('LESS_LosDemas')"><td>Los demás</td><td>399</td><td>255</td><td style="font-weight:700;">235</td><td class="red">59%</td><td class="orange">92%</td></tr>
+                        <tr class="total-row"><td>TOTAL</td><td>1.162</td><td>1.061</td><td>1.049</td><td class="red">90%</td><td class="green">99%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div id="view-less-ub" style="display:none;">
+            <div class="card" style="margin-bottom:20px; cursor: pointer;" onclick="openChartModal('chart-s7-ub', 'LESS Utilidad Bruta - Detalle por Cliente')">
+                <div class="zoom-hint">🔍 Clic para ampliar</div><div class="chart-title" style="text-align:center;">LESS Utilidad Bruta Acumulada a ENERO 2026 - Cumpli. 74%</div>
+                <div class="grouped-container" id="chart-s7-ub">
+                    <div class="y-axis" style="justify-content: space-between; padding-bottom: 0px;"><span>600</span><span>450</span><span>300</span><span>150</span><span>0</span></div>
+                    <div class="grouped-chart">
+                        <div class="group"><div class="gb y25" style="height:77.8%;"><span class="gb-pct">81%</span><span class="gb-val">$467</span></div><div class="gb pp" style="height:47.2%;"><span class="gb-pct">134%</span><span class="gb-val">$283</span></div><div class="gb re" style="height:63.3%;"><span class="gb-val">$380</span></div><div class="group-lbl">Unilever</div></div>
+                        <div class="group"><div class="gb y25" style="height:84.5%;"><span class="gb-pct">18%</span><span class="gb-val">$507</span></div><div class="gb pp" style="height:46.0%;"><span class="gb-pct">33%</span><span class="gb-val">$276</span></div><div class="gb re" style="height:15.2%;"><span class="gb-val">$91</span></div><div class="group-lbl">Los demás</div></div>
+                        <div class="group"><div class="gb y25" style="height:17.3%;"><span class="gb-pct">51%</span><span class="gb-val">$104</span></div><div class="gb pp" style="height:28.5%;"><span class="gb-pct">31%</span><span class="gb-val">$171</span></div><div class="gb re" style="height:8.8%;"><span class="gb-val">$53</span></div><div class="group-lbl">Eterna</div></div>
+                        <div class="group"><div class="gb y25" style="height:19.3%;"><span class="gb-pct">86%</span><span class="gb-val">$116</span></div><div class="gb pp" style="height:25.3%;"><span class="gb-pct">66%</span><span class="gb-val">$152</span></div><div class="gb re" style="height:16.7%;"><span class="gb-val">$100</span></div><div class="group-lbl">Brinsa</div></div>
+                        <div class="group"><div class="gb y25" style="height:22.0%;"><span class="gb-pct">89%</span><span class="gb-val">$132</span></div><div class="gb pp" style="height:16.2%;"><span class="gb-pct">122%</span><span class="gb-val">$97</span></div><div class="gb re" style="height:19.7%;"><span class="gb-val">$118</span></div><div class="group-lbl">Colgate</div></div>
+                        <div class="group"><div class="gb y25" style="height:8.8%;"><span class="gb-pct">0%</span><span class="gb-val">$53</span></div><div class="gb pp" style="height:9.0%;"><span class="gb-pct">0%</span><span class="gb-val">$54</span></div><div class="gb re" style="height:0%;"><span class="gb-val"></span></div><div class="group-lbl">Gradezco</div></div>
+                        <div class="group"><div class="gb y25" style="height:12.5%;"><span class="gb-pct">42%</span><span class="gb-val">$75</span></div><div class="gb pp" style="height:0.7%;"><span class="gb-pct">734%</span><span class="gb-val">$4</span></div><div class="gb re" style="height:5.2%;"><span class="gb-val">$31</span></div><div class="group-lbl">Spot</div></div>
+                    </div>
+                </div>
+                <div class="g-legend"><div class="gl-item"><div class="gl-box" style="background:#9fa8da; border:1px solid #7986cb;"></div> 2025</div><div class="gl-item"><div class="gl-box" style="background:#a5d6a7; border:1px solid #81c784;"></div> Ppto 2026</div><div class="gl-item"><div class="gl-box" style="background:#ffcc80; border:1px solid #ffb74d;"></div> Real 2026</div></div>
+            </div>
+            <div class="table-wrap" style="margin-top:0;">
+                <div class="table-title">Detalle Utilidad Bruta por Cliente (Millones $)</div>
+                <table>
+                    <thead><tr><th style="text-align:left;">Cliente</th><th>Real 25</th><th>Ppto 26</th><th>Real 26</th><th>Var YoY</th><th>Cumpl.</th></tr></thead>
+                    <tbody>
+                        <tr class="clickable" onclick="showTrend('LESS_Unilever')"><td>Unilever</td><td>$467</td><td>$283</td><td style="font-weight:700;">$380</td><td class="red">81%</td><td class="green">134%</td></tr>
+                        <tr class="clickable" onclick="showTrend('LESS_Brinsa')"><td>Brinsa</td><td>$116</td><td>$152</td><td style="font-weight:700;">$100</td><td class="red">86%</td><td class="red">66%</td></tr>
+                        <tr class="clickable" onclick="showTrend('LESS_Colgate')"><td>Colgate</td><td>$132</td><td>$97</td><td style="font-weight:700;">$118</td><td class="red">89%</td><td class="green">122%</td></tr>
+                        <tr class="clickable" onclick="showTrend('LESS_Gradezco')"><td>Gradezco</td><td>$53</td><td>$54</td><td style="font-weight:700;">-</td><td class="red">0%</td><td class="red">0%</td></tr>
+                        <tr class="clickable" onclick="showTrend('LESS_Eterna')"><td>Eterna</td><td>$104</td><td>$171</td><td style="font-weight:700;">$53</td><td class="red">51%</td><td class="red">31%</td></tr>
+                        <tr><td>Spot</td><td>$75</td><td>$4</td><td style="font-weight:700;">$31</td><td class="red">42%</td><td class="green">734%</td></tr>
+                        <tr class="clickable" onclick="showTrend('LESS_LosDemas')"><td>Los demás</td><td>$507</td><td>$276</td><td style="font-weight:700;">$91</td><td class="red">18%</td><td class="red">33%</td></tr>
+                        <tr class="total-row"><td>TOTAL</td><td>$1.454</td><td>$1.037</td><td>$773</td><td class="red">53%</td><td class="red">74%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: UTILIDAD NETA QB -->
+    <div class="slide" id="slide-8">
+        <div class="section-header"><h2>💰 Utilidad Neta - QB+IBC <span class="badge">ENE 2026</span></h2><p>Resultado Neto Mensual (Cifras en Millones)</p></div>
+        <div class="cards-grid cols-3" style="margin-bottom:20px;">
+            <div class="card"><div class="card-label">Real Ene 2025</div><div class="card-value" style="color:var(--text-secondary)">1.504</div><div class="card-sub">Millones</div></div>
+            <div class="card"><div class="card-label">Ppto Ene 2026</div><div class="card-value" style="color:#8c9eff">1.231</div><div class="card-sub">Millones</div></div>
+            <div class="card"><div class="card-label">Real Ene 2026</div><div class="card-value purple">1.412</div><div class="card-sub">Millones (Calc)</div></div>
+        </div>
+        <div class="chart-box" style="min-height:350px; height:auto;">
+            <div class="chart-title">Tendencia de Utilidad Neta</div>
+            <div class="line-chart-container" id="chartQB"></div>
+            <div class="table-wrap" style="margin-top:15px; overflow-x:auto;"><div id="tableQB" style="min-width: 700px;"></div></div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: UTILIDAD NETA QC -->
+    <div class="slide" id="slide-9">
+        <div class="section-header"><h2>💰 Utilidad Neta - QC <span class="badge">ENE 2026</span></h2><p>Resultado Neto Mensual (Cifras en Millones)</p></div>
+        <div class="cards-grid cols-3" style="margin-bottom:20px;">
+            <div class="card"><div class="card-label">Real Ene 2025</div><div class="card-value" style="color:var(--text-secondary)">1.104</div><div class="card-sub">Millones</div></div>
+            <div class="card"><div class="card-label">Ppto Ene 2026</div><div class="card-value" style="color:#8c9eff">933</div><div class="card-sub">Millones</div></div>
+            <div class="card"><div class="card-label">Real Ene 2026</div><div class="card-value red">650</div><div class="card-sub">Millones</div></div>
+        </div>
+        <div class="chart-box" style="min-height:350px; height:auto;">
+            <div class="chart-title">Tendencia de Utilidad Neta</div>
+            <div class="line-chart-container" id="chartQC"></div>
+            <div class="table-wrap" style="margin-top:15px; overflow-x:auto;"><div id="tableQC" style="min-width: 700px;"></div></div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: UTILIDAD NETA ECO -->
+    <div class="slide" id="slide-10">
+        <div class="section-header"><h2>💰 Utilidad Neta - Ecovitta <span class="badge">ENE 2026</span></h2><p>Resultado Neto Mensual (Cifras en Millones)</p></div>
+        <div class="cards-grid cols-3" style="margin-bottom:20px;">
+            <div class="card"><div class="card-label">Real Ene 2025</div><div class="card-value" style="color:var(--text-secondary)">105</div><div class="card-sub">Millones</div></div>
+            <div class="card"><div class="card-label">Ppto Ene 2026</div><div class="card-value" style="color:#8c9eff">89</div><div class="card-sub">Millones</div></div>
+            <div class="card"><div class="card-label">Real Ene 2026</div><div class="card-value red">66</div><div class="card-sub">Millones</div></div>
+        </div>
+        <div class="chart-box" style="min-height:350px; height:auto;">
+            <div class="chart-title">Tendencia de Utilidad Neta</div>
+            <div class="line-chart-container" id="chartEco"></div>
+            <div class="table-wrap" style="margin-top:15px; overflow-x:auto;"><div id="tableEco" style="min-width: 700px;"></div></div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: UTILIDAD NETA GRUPO -->
+    <div class="slide" id="slide-11">
+        <div class="section-header"><h2>💰 Utilidad Neta - Grupo Consolidado <span class="badge">ENE 2026</span></h2><p>Resultado Neto Mensual (Cifras en Millones)</p></div>
+        <div class="cards-grid cols-3" style="margin-bottom:20px;">
+            <div class="card"><div class="card-label">Real Ene 2025</div><div class="card-value" style="color:var(--text-secondary)">2.713</div><div class="card-sub">Millones</div></div>
+            <div class="card"><div class="card-label">Ppto Ene 2026</div><div class="card-value" style="color:#8c9eff">2.253</div><div class="card-sub">Millones</div></div>
+            <div class="card"><div class="card-label">Real Ene 2026</div><div class="card-value orange">2.128</div><div class="card-sub">Millones</div></div>
+        </div>
+        <div class="chart-box" style="min-height:350px; height:auto;">
+            <div class="chart-title">Tendencia de Utilidad Neta</div>
+            <div class="line-chart-container" id="chartGrupo"></div>
+            <div class="table-wrap" style="margin-top:15px; overflow-x:auto;"><div id="tableGrupo" style="min-width: 700px;"></div></div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: MEXICO P&G -->
+    <div class="slide" id="slide-12">
+        <div class="section-header"><h2>💰 Estado de Resultados - México <span class="badge" style="background:#9c27b0; color:white;">ENE 2026</span></h2><p>Cifras comparativas en Miles de USD y Toneladas</p></div>
+        <div class="cards-grid cols-3" style="margin-bottom:20px;">
+            <div class="card"><div class="card-top-line" style="background:#9c27b0"></div><div class="card-label">Ventas (Toneladas)</div><div class="card-value" style="color:var(--text-primary)">1.357</div><div class="card-sub">Cumpl. <span class="green" style="font-weight:bold;">148%</span> vs Ppto (920)</div></div>
+            <div class="card"><div class="card-top-line" style="background:#2196f3"></div><div class="card-label">Ingresos Operacionales</div><div class="card-value blue">1.836</div><div class="card-sub">Miles USD | Cumpl. <span class="green" style="font-weight:bold;">116%</span> vs Ppto</div></div>
+            <div class="card"><div class="card-top-line" style="background:#4caf50"></div><div class="card-label">Utilidad del Ejercicio</div><div class="card-value green">42</div><div class="card-sub">Miles USD | <span class="green" style="font-weight:bold;">164%</span> vs Ppto (-25)</div></div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; align-items: start;">
+            <div class="table-wrap" style="margin-top:0;">
+                <div class="table-title">Ventas en Toneladas (Enero)</div>
+                <table class="aligned-table">
+                    <thead><tr><th style="text-align:left">Línea de Negocio</th><th>Real 2026</th><th>Ppto 2026</th><th>Cumpl.</th></tr></thead>
+                    <tbody>
+                        <tr><td style="text-align:left; color:var(--text-secondary);">LASS</td><td>233</td><td>350</td><td class="red" style="font-weight:bold;">67%</td></tr>
+                        <tr><td style="text-align:left; color:var(--text-secondary);">LESS 70%</td><td>371</td><td>240</td><td class="green" style="font-weight:bold;">155%</td></tr>
+                        <tr><td style="text-align:left; color:var(--text-secondary);">LESS 28% Equiv 70%</td><td>190</td><td>180</td><td class="green" style="font-weight:bold;">106%</td></tr>
+                        <tr><td style="text-align:left; color:var(--text-secondary);">LASS Maquila</td><td>562</td><td>150</td><td class="green" style="font-weight:bold;">375%</td></tr>
+                        <tr class="total-row"><td style="text-align:left">Total Ventas (Ton)</td><td>1.357</td><td>920</td><td class="green" style="font-weight:bold;">148%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-wrap" style="margin-top:0;">
+                <div class="table-title">Estado de Resultados (Miles USD)</div>
+                <table class="aligned-table">
+                    <thead><tr><th style="text-align:left">Concepto</th><th>Real 2026</th><th>Ppto 2026</th><th>Cumpl.</th></tr></thead>
+                    <tbody>
+                        <tr style="background:#e8eaf6; font-weight:700; color:var(--primary);"><td style="text-align:left">TOTAL INGRESOS OPERACIONALES</td><td>1.836</td><td>1.579</td><td class="green">116%</td></tr>
+                        <tr><td style="text-align:left; padding-left:20px; color:var(--text-secondary);">- Costo de ventas</td><td class="red">(1.715)</td><td class="red">(1.509)</td><td class="red">-114%</td></tr>
+                        <tr style="background:#e8f5e9; font-weight:700;"><td style="text-align:left; color:#2e7d32;">UTILIDAD BRUTA</td><td>121</td><td>70</td><td class="green">173%</td></tr>
+                        
+                        <tr><td style="text-align:left; font-weight:600;">GASTOS OPERACIONALES</td><td>-</td><td>-</td><td></td></tr>
+                        <tr><td style="text-align:left; padding-left:20px; color:var(--text-secondary);">- Op. de ventas propios</td><td class="red">(8)</td><td class="red">(23)</td><td></td></tr>
+                        <tr><td style="text-align:left; padding-left:20px; color:var(--text-secondary);">- Op. de Administración</td><td class="red">(8)</td><td class="red">(8)</td><td></td></tr>
+                        
+                        <tr style="background:#fff3e0; font-weight:700;"><td style="text-align:left; color:#ef6c00;">UTILIDAD OPERACIONAL</td><td>106</td><td>39</td><td class="green">271%</td></tr>
+                        
+                        <tr><td style="text-align:left; padding-left:20px; color:var(--text-secondary);">+ Ingresos No Operacionales</td><td>444</td><td>-</td><td></td></tr>
+                        <tr><td style="text-align:left; padding-left:20px; color:var(--text-secondary);">- Egresos NO Operacionales</td><td class="red">(490)</td><td class="red">(75)</td><td></td></tr>
+                        <tr><td style="text-align:left; padding-left:20px; font-weight:600;">Neto Ingresos y Egresos NO Op.</td><td class="red">(46)</td><td class="red">(75)</td><td></td></tr>
+                        
+                        <tr style="background:#fce4ec; font-weight:700;"><td style="text-align:left; color:#c62828;">UTILIDAD ANTES DE IMPUESTOS</td><td>59</td><td class="red">(36)</td><td class="green">164%</td></tr>
+                        
+                        <tr><td style="text-align:left; padding-left:20px; color:var(--text-secondary);">- Impuesto sobre la Renta</td><td>18</td><td>11</td><td></td></tr>
+                        
+                        <tr class="total-final" style="background:#9c27b0;"><td style="text-align:left">UTILIDAD EN EL EJERCICIO</td><td>42</td><td>(25)</td><td style="color:#fff;">164%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 13: INVENTARIO AZUFRE -->
+    <div class="slide" id="slide-13">
+        <div class="section-header"><h2>🟡 Inventario Azufre <span class="badge" style="background:#f9a825; color:black;">ENE 2026</span></h2><p>Balance de masa y proyección de abastecimiento</p></div>
+        <div class="cards-grid cols-3" style="margin-bottom:20px;">
+            <div class="card"><div class="card-label">Inventario Final</div><div class="card-value" style="color:#f9a825">14.347</div><div class="card-sub">Toneladas (31/Ene)</div></div>
+            <div class="card"><div class="card-label">Alcance Estimado</div><div class="card-value green">36</div><div class="card-sub">Meses de operación</div></div>
+            <div class="card"><div class="card-label">Disminución Mensual</div><div class="card-value red">-400</div><div class="card-sub">Toneladas/mes</div></div>
+        </div>
+        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:20px;">
+            <div class="chart-box" style="padding: 10px;">
+                <div class="chart-title" style="text-align:center; color:#002060; font-size:1.3rem; font-weight: 800; margin-bottom: 20px;">Inventario de Azufre en Enero 2026</div>
+                <div id="chartWaterfallAzufre" style="height: 350px; width: 100%;"></div>
+            </div>
+            <div class="table-wrap" style="margin-top:0;">
+                <div class="table-title">Detalle Operativo</div>
+                <table>
+                    <thead><tr><th style="text-align:left;">Concepto</th><th>Valor</th></tr></thead>
+                    <tbody>
+                        <tr><td>Inv. Inicial</td><td>14.344</td></tr>
+                        <tr><td style="color:#00c853;">Compras</td><td style="color:#00c853;">2.391</td></tr>
+                        <tr><td style="color:#00c853;">SO2 Stepan</td><td style="color:#00c853;">15</td></tr>
+                        <tr><td style="color:#ff5252;">Consumo</td><td style="color:#ff5252;">-2.322</td></tr>
+                        <tr><td style="color:#ff5252;">Ventas</td><td style="color:#ff5252;">-81</td></tr>
+                        <tr class="total-row"><td>Inventario Final</td><td>14.347</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 14: OBLIGACIONES DETALLE -->
+    <div class="slide" id="slide-14">
+        <div class="section-header"><h2>🏦 Obligaciones Financieras - Detalle <span class="badge">ENE 2026</span></h2><p>Detalle de deuda bancaria y tasas (Cifras en Millones)</p></div>
+        <div class="cards-grid cols-3" style="margin-bottom:20px;">
+            <div class="card"><div class="card-label">Deuda Total Grupo</div><div class="card-value">139.398</div><div class="card-sub">Millones de Pesos</div></div>
+            <div class="card"><div class="card-label">Deuda Colombia (QBC+QC)</div><div class="card-value" style="color:#8c9eff">104.215</div><div class="card-sub">75% del total</div></div>
+            <div class="card"><div class="card-label">Deuda México (QCMX)</div><div class="card-value purple">35.183</div><div class="card-sub">25% del total</div></div>
+        </div>
+        <div class="tabs-container">
+            <div class="tabs-header"><button class="tab-btn active" onclick="switchTab('col')">🇨🇴 Colombia</button><button class="tab-btn" onclick="switchTab('mex')">🇲🇽 México</button></div>
+            <div id="tab-col" class="tab-content active">
+                <div class="table-wrap" style="margin-top:0;">
+                    <div class="table-title">Detalle Obligaciones Colombia</div>
+                    <table>
+                        <thead><tr><th style="text-align:left;">Empresa</th><th>Banco</th><th>Monto</th><th>Tasa E.A.</th><th>Vencimiento</th><th>Uso</th></tr></thead>
+                        <tbody>
+                            <tr><td>IBC, QBC, QC</td><td>DAVIVIENDA, BBVA</td><td>1.781</td><td>11,78%</td><td>16/05/2029</td><td style="font-size:0.65rem;">ACTIVOS FIJOS</td></tr>
+                            <tr><td>IBC</td><td>SCOTIABANK</td><td>23.543</td><td>10,45%</td><td>11/06/2028</td><td style="font-size:0.65rem;">CAPITALIZACION QC</td></tr>
+                            <tr><td>IBC</td><td>BANCO DE BOGOTA</td><td>1.000</td><td>11,61%</td><td>29/07/2026</td><td style="font-size:0.65rem;">TESORERIA</td></tr>
+                            <tr><td>QBC</td><td>SCOTIABANK</td><td>9.696</td><td>10,45%</td><td>11/06/2028</td><td style="font-size:0.65rem;">CAPITALIZACION QC</td></tr>
+                            <tr><td>QBC</td><td>BANCOLOMBIA</td><td>8.890</td><td>11,35%</td><td>12/06/2026</td><td style="font-size:0.65rem;">WK</td></tr>
+                            <tr><td>QBC</td><td>BOGOTA</td><td>6.200</td><td>11,30%</td><td>21/06/2026</td><td style="font-size:0.65rem;">TESORERIA</td></tr>
+                            <tr><td>QC</td><td>SCOTIABANK</td><td>10.712</td><td>10,05%</td><td>13/04/2026</td><td style="font-size:0.65rem;">WK</td></tr>
+                            <tr><td>QC</td><td>BANCOLOMBIA</td><td>10.000</td><td>10,31%</td><td>12/04/2026</td><td style="font-size:0.65rem;">WK</td></tr>
+                            <tr><td>QC</td><td>SCOTIABANK</td><td>25.905</td><td>9,94%</td><td>28/04/2026</td><td style="font-size:0.65rem;">WK</td></tr>
+                            <tr><td>QC</td><td>BOGOTA</td><td>6.200</td><td>10,40%</td><td>21/06/2026</td><td style="font-size:0.65rem;">TESORERIA</td></tr>
+                            <tr><td>QC</td><td>SCOTIABANK</td><td>289</td><td>5,60%</td><td>03/03/2026</td><td style="font-size:0.65rem;">AMP. PLANTA</td></tr>
+                            <tr class="total-row"><td colspan="2">TOTAL COLOMBIA</td><td>104.215</td><td colspan="3"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="tab-mex" class="tab-content">
+                <div class="table-wrap" style="margin-top:0;">
+                    <div class="table-title">Detalle Obligaciones México</div>
+                    <table>
+                        <thead><tr><th style="text-align:left;">Empresa</th><th>Banco</th><th>Monto</th><th>Tasa E.A.</th><th>Vencimiento</th><th>Uso</th></tr></thead>
+                        <tbody>
+                            <tr><td>QCMX</td><td>BBVA COL</td><td>5.636</td><td>6,68%</td><td>07/03/2026</td><td style="font-size:0.65rem;">CAP. PROYECTO</td></tr>
+                            <tr><td>QCMX</td><td>BBVA COL</td><td>1.315</td><td>7,18%</td><td>19/06/2026</td><td style="font-size:0.65rem;">CAP. PROYECTO</td></tr>
+                            <tr><td>QCMX</td><td>BBVA COL</td><td>1.879</td><td>7,14%</td><td>04/07/2026</td><td style="font-size:0.65rem;">CAP. PROYECTO</td></tr>
+                            <tr><td>QCMX</td><td>BBVA COL</td><td>2.630</td><td>7,18%</td><td>24/07/2026</td><td style="font-size:0.65rem;">CAP. TRABAJO</td></tr>
+                            <tr><td>QCMX</td><td>BBVA COL</td><td>3.569</td><td>7,16%</td><td>24/04/2026</td><td style="font-size:0.65rem;">CAP. TRABAJO</td></tr>
+                            <tr><td>QCMX</td><td>BBVA COL</td><td>1.879</td><td>6,28%</td><td>27/09/2026</td><td style="font-size:0.65rem;">CAP. TRABAJO</td></tr>
+                            <tr><td>QCMX</td><td>SCOTIABANK MX</td><td>6.913</td><td>6,06%</td><td>18/10/2026</td><td style="font-size:0.65rem;">CAP. TRABAJO</td></tr>
+                            <tr><td>QCMX</td><td>SCOTIABANK MX</td><td>3.312</td><td>9,38%</td><td>07/07/2026</td><td style="font-size:0.65rem;">CAP. TRABAJO</td></tr>
+                            <tr><td>QCMX</td><td>SCOTIABANK MX</td><td>1.104</td><td>9,39%</td><td>10/07/2026</td><td style="font-size:0.65rem;">CAP. TRABAJO</td></tr>
+                            <tr><td>QCMX</td><td>SCOTIABANK MX</td><td>3.189</td><td>9,44%</td><td>28/07/2026</td><td style="font-size:0.65rem;">CAP. TRABAJO</td></tr>
+                            <tr class="total-row"><td colspan="2">TOTAL MÉXICO</td><td>35.183</td><td colspan="3"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 15: OBLIGACIONES PROY -->
+    <div class="slide" id="slide-15">
+        <div class="section-header"><h2>🏦 Obligaciones - Proyección y Evolución <span class="badge">ENE 2026</span></h2><p>Comportamiento histórico mensual</p></div>
+        <div class="chart-box" style="height:350px; margin-bottom:20px;">
+            <div class="chart-title">Evolución Deuda (Barras) y Tasas Promedio (Líneas)</div>
+            <div class="line-chart-container" id="chartCombined" style="height:250px;"></div>
+            <div class="sb-legend" style="margin-top: 15px;">
+                <div class="sb-legend-item"><div class="sb-legend-box" style="background:rgba(30,58,95,0.85);"></div> Col. WK</div>
+                <div class="sb-legend-item"><div class="sb-legend-box" style="background:rgba(59,123,181,0.85);"></div> Col. Act. Fijos</div>
+                <div class="sb-legend-item"><div class="sb-legend-box" style="background:rgba(100,116,139,0.85);"></div> Inv. Col en MX</div>
+                <div class="sb-legend-item"><div class="sb-legend-box" style="background:rgba(148,163,184,0.85);"></div> MX. WK</div>
+                <div class="sb-legend-line" style="border-top: 2px solid #f97316; display: inline-block; margin-left:10px;"></div> <span style="font-size:0.7rem; color:var(--text-secondary);">Tasa COL</span>
+                <div class="sb-legend-line" style="border-top: 2px solid #16a34a; display: inline-block; margin-left:10px;"></div> <span style="font-size:0.7rem; color:var(--text-secondary);">Tasa MX</span>
+            </div>
+        </div>
+        <div class="tabs-container">
+            <div class="tabs-header"><button class="tab-btn active" onclick="switchTab('col-proy')">🇨🇴 Deuda Colombia</button><button class="tab-btn" onclick="switchTab('mex-proy')">🇲🇽 Deuda México</button></div>
+            <div id="tab-col-proy" class="tab-content active detail-tab">
+                <div class="table-wrap" style="margin-top:0; overflow-x:auto;">
+                    <div class="table-title">Obligaciones Colombia al Vencimiento (Mill $COP)</div>
+                    <table style="min-width: 900px;" class="aligned-table">
+                        <thead><tr><th style="text-align:left;">Concepto</th><th>ENE/25</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Sep</th><th>Oct</th><th>Nov</th><th>DIC</th><th>ENE/26</th></tr></thead>
+                        <tbody><tr class="total-row" style="color:#1a237e; cursor:pointer; background:#e8eaf6;" onclick="toggleGroup('col-cap-trab')"><td style="text-align:left;"><span id="icon-col-cap-trab" style="display:inline-block; width:15px;">▶</span> <strong>Total Capital de trabajo</strong></td><td>65.126</td><td>65.039</td><td>63.343</td><td>63.326</td><td>63.319</td><td>63.295</td><td>56.067</td><td>56.067</td><td>56.182</td><td>62.259</td><td>62.344</td><td>63.344</td><td>69.544</td></tr></tbody>
+                        <tbody id="col-cap-trab" style="display:none; background:#fafafa;"><tr><td>Q.B.</td><td>9.062</td><td>9.188</td><td>9.188</td><td>9.175</td><td>9.172</td><td>9.153</td><td>9.147</td><td>9.147</td><td>9.144</td><td>9.144</td><td>9.137</td><td>9.137</td><td>15.337</td></tr><tr><td>Q.C.</td><td>56.065</td><td>55.852</td><td>54.155</td><td>54.150</td><td>54.147</td><td>54.142</td><td>46.804</td><td>46.804</td><td>46.922</td><td>52.999</td><td>53.091</td><td>53.091</td><td>53.091</td></tr><tr><td>I.B.</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>116</td><td>116</td><td>116</td><td>116</td><td>116</td><td>1.116</td><td>1.116</td></tr></tbody>
+                        <tbody><tr class="total-row" style="color:#1a237e; cursor:pointer; background:#e8eaf6;" onclick="toggleGroup('col-act-fijos')"><td style="text-align:left;"><span id="icon-col-act-fijos" style="display:inline-block; width:15px;">▶</span> <strong>Total Activos Fijos</strong></td><td>1.609</td><td>1.346</td><td>1.250</td><td>1.250</td><td>1.250</td><td>1.250</td><td>769</td><td>769</td><td>1.816</td><td>1.912</td><td>1.912</td><td>1.528</td><td>1.432</td></tr></tbody>
+                        <tbody id="col-act-fijos" style="display:none; background:#fafafa;"><tr><td>Ampliación Planta Q.C.</td><td>1.609</td><td>1.346</td><td>1.250</td><td>1.250</td><td>1.250</td><td>1.250</td><td>769</td><td>769</td><td>673</td><td>769</td><td>769</td><td>385</td><td>289</td></tr><tr><td>Leasing Granja Solar</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1.143</td><td>1.143</td><td>1.143</td><td>1.143</td><td>1.143</td></tr></tbody>
+                        <tbody><tr class="total-row" style="color:#1a237e; cursor:pointer; background:#e8eaf6;" onclick="toggleGroup('col-inv-mex')"><td style="text-align:left;"><span id="icon-col-inv-mex" style="display:inline-block; width:15px;">▶</span> <strong>Total Inversión México</strong></td><td>33.360</td><td>32.961</td><td>33.541</td><td>33.591</td><td>33.190</td><td>66.429</td><td>33.239</td><td>33.239</td><td>33.239</td><td>33.239</td><td>33.239</td><td>33.239</td><td>33.239</td></tr></tbody>
+                        <tbody id="col-inv-mex" style="display:none; background:#fafafa;"><tr><td>Q.C.</td><td>33.360</td><td>32.961</td><td>33.541</td><td>33.591</td><td>33.190</td><td>33.190</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>I.B.</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>23.543</td><td>23.543</td><td>23.543</td><td>23.543</td><td>23.543</td><td>23.543</td><td>23.543</td><td>23.543</td></tr><tr><td>Q.B.</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>9.696</td><td>9.696</td><td>9.696</td><td>9.696</td><td>9.696</td><td>9.696</td><td>9.696</td><td>9.696</td></tr></tbody>
+                        <tbody><tr class="total-final"><td style="text-align:left;">TOTAL DEUDA COLOMBIA</td><td>100.096</td><td>99.346</td><td>98.133</td><td>98.166</td><td>97.759</td><td>130.974</td><td>90.075</td><td>90.075</td><td>91.238</td><td>97.411</td><td>97.496</td><td>98.111</td><td>104.215</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="tab-mex-proy" class="tab-content detail-tab">
+                <div class="table-wrap" style="margin-top:0; overflow-x:auto;">
+                    <div class="table-title">Obligaciones México al Vencimiento (Mill $COP)</div>
+                    <table style="min-width: 900px;" class="aligned-table">
+                        <thead><tr><th style="text-align:left;">Concepto</th><th>ENE/25</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Sep</th><th>Oct</th><th>Nov</th><th>DIC</th><th>ENE/26</th></tr></thead>
+                        <tbody><tr class="total-row" style="color:#1a237e; cursor:pointer; background:#e8eaf6;" onclick="toggleGroup('mex-usd')"><td style="text-align:left;"><span id="icon-mex-usd" style="display:inline-block; width:15px;">▶</span> <strong title="Monto total original: 7,34 Millones USD" style="border-bottom: 1px dotted #1a237e;">Subtotal Q.C.M. USD</strong></td><td>12.719</td><td>12.719</td><td>14.464</td><td>18.852</td><td>18.628</td><td>22.383</td><td>22.988</td><td>22.101</td><td>21.223</td><td>26.474</td><td>27.484</td><td>32.085</td><td>27.577</td></tr></tbody>
+                        <tbody id="mex-usd" style="display:none; background:#fafafa;"><tr><td>1,5MILL USD</td><td>6.255</td><td>6.255</td><td>6.289</td><td>6.298</td><td>6.223</td><td>6.105</td><td>6.270</td><td>6.028</td><td>5.852</td><td>5.806</td><td>5.617</td><td>5.636</td><td>5.636</td></tr><tr><td>0,35MILL USD</td><td>1.460</td><td>1.460</td><td>1.467</td><td>1.469</td><td>1.452</td><td>1.424</td><td>1.463</td><td>1.406</td><td>1.365</td><td>1.355</td><td>1.311</td><td>1.315</td><td>1.315</td></tr><tr><td>0,5MILL USD</td><td>2.085</td><td>2.085</td><td>2.096</td><td>2.099</td><td>2.074</td><td>2.035</td><td>2.090</td><td>2.009</td><td>1.951</td><td>1.935</td><td>1.872</td><td>1.879</td><td>1.879</td></tr><tr><td>0,7MILL USD</td><td>2.919</td><td>2.919</td><td>2.935</td><td>2.939</td><td>2.904</td><td>2.849</td><td>2.926</td><td>2.813</td><td>2.731</td><td>2.709</td><td>2.621</td><td>2.630</td><td>2.630</td></tr><tr><td>0,4MILL USD</td><td>-</td><td>-</td><td>1.677</td><td>1.679</td><td>1.659</td><td>1.628</td><td>1.672</td><td>1.607</td><td>1.561</td><td>1.548</td><td>1.498</td><td>-</td><td>-</td></tr><tr><td>0,54MILL USD</td><td>-</td><td>-</td><td>-</td><td>2.267</td><td>2.240</td><td>2.198</td><td>2.257</td><td>2.170</td><td>2.107</td><td>2.090</td><td>2.022</td><td>-</td><td>-</td></tr><tr><td>0,5MILL USD</td><td>-</td><td>-</td><td>-</td><td>2.099</td><td>2.074</td><td>2.035</td><td>2.090</td><td>2.009</td><td>1.951</td><td>1.935</td><td>1.872</td><td>-</td><td>-</td></tr><tr><td>0,95MILL USD</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>3.866</td><td>3.971</td><td>3.817</td><td>3.706</td><td>3.677</td><td>3.557</td><td>3.569</td><td>3.569</td></tr><tr><td>0,06MILL USD</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>244</td><td>251</td><td>241</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>0,5MILL USD</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1.935</td><td>1.872</td><td>1.879</td><td>1.879</td></tr><tr><td>0,4MILL USD</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1.548</td><td>1.498</td><td>-</td><td>-</td></tr><tr><td>0,5MILL USD</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1.935</td><td>1.872</td><td>1.879</td><td>1.879</td></tr><tr><td>0,5MILL USD</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1.872</td><td>1.879</td><td>1.879</td></tr><tr><td>0,9MILL USD</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>3.381</td><td>-</td></tr><tr><td>1,84MILL USD</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>6.913</td><td>6.913</td></tr><tr><td>0,3MILL USD</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1.127</td><td>-</td></tr></tbody>
+                        <tbody><tr class="total-row" style="color:#1a237e; cursor:pointer; background:#e8eaf6;" onclick="toggleGroup('mex-mxn')"><td style="text-align:left;"><span id="icon-mex-mxn" style="display:inline-block; width:15px;">▶</span> <strong title="Monto total original: 37,2 Millones MXN" style="border-bottom: 1px dotted #1a237e;">Subtotal Q.C.M. MXN</strong></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>7.606</td></tr></tbody>
+                        <tbody id="mex-mxn" style="display:none; background:#fafafa;"><tr><td>16,2MILL MXN</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>3.312</td></tr><tr><td>5,4MILL MXN</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>1.104</td></tr><tr><td>15,6MILL MXN</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>3.189</td></tr></tbody>
+                        <tbody><tr class="total-final"><td style="text-align:left;">TOTAL DEUDA MÉXICO</td><td>12.719</td><td>12.719</td><td>14.464</td><td>18.852</td><td>18.628</td><td>22.383</td><td>22.988</td><td>22.101</td><td>21.223</td><td>26.474</td><td>27.484</td><td>32.085</td><td>35.183</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 16: MARGENES BRUTOS -->
+    <div class="slide" id="slide-16">
+        <div class="section-header"><h2>📈 Márgenes Brutos <span class="badge">ENE 2026</span></h2><p>Rentabilidad bruta por línea de negocio (% sobre venta)</p></div>
+        <div class="cards-grid cols-3" style="margin-bottom:20px;">
+            <div class="card"><div class="card-label">Margen Real Ene</div><div class="card-value orange" id="margin-real-val">40,7%</div><div class="card-sub">Sulfúrico</div></div>
+            <div class="card"><div class="card-label">Margen Ppto Ene</div><div class="card-value" style="color:#8c9eff" id="margin-ppto-val">38,9%</div><div class="card-sub">Meta del mes</div></div>
+             <div class="card"><div class="card-label">Acumulado Año</div><div class="card-value" id="margin-acum-val">40,7%</div><div class="card-sub">YTD Real</div></div>
+        </div>
+        <div class="tabs-container" style="margin-bottom:15px;">
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="renderMarginView('sulfurico')">Sulfúrico</button>
+                <button class="tab-btn" onclick="renderMarginView('sulfonico')">Sulfónico</button>
+                <button class="tab-btn" onclick="renderMarginView('alcoholes')">Alcoholes</button>
+            </div>
+        </div>
+        <div id="margin-content">
+            <div class="chart-box" style="height:280px; margin-bottom:20px;">
+                <div class="chart-title">Evolución del Margen % (2025 vs 2026)</div>
+                <div class="line-chart-container" id="chartMargin"></div>
+            </div>
+            <div class="table-wrap" style="margin-top:0; overflow-x:auto;">
+                 <table id="tableMargin" class="aligned-table"></table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- SLIDE 17: CAPITAL TRABAJO -->
+    <div class="slide" id="slide-17">
+        <div class="section-header"><h2>📉 Capital de Trabajo (WK) <span class="badge">ENE 2026</span></h2><p>Evolución de Activos y Pasivos Operativos (Millones $COP)</p></div>
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="renderWKView('qbc')">QBC</button>
+                <button class="tab-btn" onclick="renderWKView('ibc')">IBC</button>
+                <button class="tab-btn" onclick="renderWKView('qc')">QC Total</button>
+                <button class="tab-btn" onclick="renderWKView('total')">Total</button>
+                <button class="tab-btn" onclick="renderWKView('inv_total')">Detalle Inventario</button>
+            </div>
+        </div>
+        <div id="wk-content">
+            <div class="chart-box" style="height:320px; margin-bottom:20px;">
+                <div class="chart-title" id="wk-chart-title">Estructura Operativa (Activos vs Pasivos vs WK Neto)</div>
+                <div class="line-chart-container" id="chartWK"></div>
+                <div class="sb-legend"></div>
+            </div>
+            <div class="table-wrap" style="margin-top:0; overflow-x:auto;">
+                <table id="tableWK" style="min-width: 900px;" class="aligned-table"></table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- SLIDE 18: FLUJO DE CAJA -->
+    <div class="slide" id="slide-18"><div class="empty-slide"><h3>18. Flujo de Caja</h3></div></div>
+    
+    <!-- SLIDE 19: CARTERA -->
+    <div class="slide" id="slide-19">
+        <div class="section-header"><h2>📈 Evolución de Cartera <span class="badge">ENE 2026</span></h2><p>Análisis de antigüedad y rotación de cartera</p></div>
+        <div class="cards-grid cols-3" style="margin-bottom:20px;">
+            <div class="card"><div class="card-label">Cartera Total (Ene 26)</div><div class="card-value" style="color:var(--primary)">82.323</div><div class="card-sub">Millones de Pesos</div></div>
+            <div class="card"><div class="card-label">% Corriente + 30 Días (Ene 26)</div><div class="card-value green">93%</div><div class="card-sub">Porcentaje de Cartera Sana</div></div>
+            <div class="card"><div class="card-label">Días de Cartera Promedio</div><div class="card-value" style="color:#8c9eff">78</div><div class="card-sub">Grupo Consolidado</div></div>
+        </div>
+
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="switchCarteraTab('edades')">Edades de Cartera</button>
+                <button class="tab-btn" onclick="switchCarteraTab('rotacion')">Rotación (Días)</button>
+            </div>
+
+            <div id="tab-edades" class="tab-content active">
+                <div class="chart-box" style="height:350px; margin-bottom:20px;">
+                    <div class="chart-title">Edades de Cartera (Barras) y % Cartera Sana (Línea)</div>
+                    <div class="line-chart-container" id="chartCartera" style="height:280px;"></div>
+                </div>
+                <div class="table-wrap" style="margin-top:0; overflow-x:auto;">
+                    <table id="tableCartera" style="min-width: 900px;" class="aligned-table"></table>
+                </div>
+            </div>
+
+            <div id="tab-rotacion" class="tab-content">
+                <div class="chart-box" style="height:350px; margin-bottom:20px;">
+                    <div class="chart-title">Días de Cartera por Empresa</div>
+                    <div class="line-chart-container" id="chartRotacion" style="height:280px;"></div>
+                </div>
+                <div class="table-wrap" style="margin-top:0; overflow-x:auto;">
+                    <table id="tableRotacion" style="min-width: 900px;" class="aligned-table"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentSlide=0; const totalSlides=20;
+    const months=["Ene 2026","Feb 2026","Mar 2026","Abr 2026","May 2026","Jun 2026","Jul 2026","Ag 2026","Sep 2026","Oct 2026","Nov 2026","Dic 2026"];
+    const monthShorts=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+    const wkMonths=["Ene 25","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic","Ene 26"];
+    const getId=id=>document.getElementById(id);
+
+    const sectorTrends={"Citrico":{y2025:[1613,1387,1515,1595,807,1531,1758,1727,1500,1716,1597,1660],ppto2026:Array(12).fill(1559),real2026:[1554]},"Agro químicos":{y2025:[1449,1445,1598,1798,1868,1698,1461,1396,1420,1334,1213,1131],ppto2026:Array(12).fill(1469),real2026:[1623]},"Surfactantes":{y2025:[1324,1161,1239,1245,374,1229,1410,878,1351,1053,1054,1110],ppto2026:Array(12).fill(1235),real2026:[1062]},"Trat. Aguas":{y2025:[1311,1166,1289,1129,656,965,1383,982,1019,1193,1221,1068],ppto2026:Array(12).fill(1148),real2026:[1051]},"Baterías":{y2025:[891,862,1055,895,384,779,700,887,929,982,1003,839],ppto2026:Array(12).fill(881),real2026:[1042]},"Biocombustibles":{y2025:[571,462,476,441,12,416,435,398,578,589,390,588],ppto2026:Array(12).fill(436),real2026:[582]},"SULF_LosDemas":{y2025:[683,585,604,550,500,510,520,530,540,550,560,570],ppto2026:Array(12).fill(579),real2026:[610]},"Unilever":{y2025:[520,625,700,678,477,458,602,178,239,460,476,437],ppto2026:Array(12).fill(300),real2026:[553]},"Colgate":{y2025:[343,373,373,542,304,137,444,410,270,441,202,494],ppto2026:Array(12).fill(360),real2026:[372]},"Distribuidores":{y2025:[104,89,64,90,50,53,147,207,207,111,219,126],ppto2026:Array(12).fill(116),real2026:[68]},"Venezuela":{y2025:[329,392,360,422,523,451,240,421,480,460,298,180],ppto2026:Array(12).fill(396),real2026:[334.65]},"Azul K":{y2025:[273,274,240,239,305,206,376,343,274,307,204,308],ppto2026:Array(12).fill(272),real2026:[308]},"LAS_LosDemas":{y2025:[423,298,320,379,252,298,321,208,363,352,352,289],ppto2026:Array(12).fill(300),real2026:[327]},"La Fabril":{y2025:[124,158,129,60,124,126,127,95,126,63,63,64],ppto2026:Array(12).fill(352),real2026:[479]},"LESS_Unilever":{y2025:[389,359,388,420,419,307,473,340,312,363,239,260],ppto2026:Array(12).fill(357),real2026:[418]},"LESS_Brinsa":{y2025:[68,82,96,82,95,96,120,220,150,150,129,125],ppto2026:Array(12).fill(117),real2026:[129]},"LESS_Gradezco":{y2025:[52,117,146,86,100,113,150,150,75,51,0,0],ppto2026:Array(12).fill(60),real2026:[0]},"LESS_Eterna":{y2025:[80,88,112,120,96,128,144,208,208,208,208,168],ppto2026:Array(12).fill(191),real2026:[136]},"LESS_Colgate":{y2025:[132,80,152,124,95,95,98,134,124,40,100,98],ppto2026:Array(12).fill(75),real2026:[123]},"LESS_LosDemas":{y2025:[479,407,502,428,393,451,426,475,597,610,497,380],ppto2026:Array(12).fill(499),real2026:[235]},"QB":{y2025:[1504,1325,1289,1312,1147,743,1380,1051,1042,1514,1299,1369],ppto2026:Array(12).fill(1231),real2026:[1412]},"QC":{y2025:[1104,1021,900,1277,1123,676,1425,1142,1158,1061,592,254],ppto2026:Array(12).fill(933),real2026:[650]},"ECO":{y2025:[105,56,90,72,126,52,92,52,117,46,134,0],ppto2026:Array(12).fill(89),real2026:[66]},"Grupo":{y2025:[2713,2402,2279,2661,2396,1470,2898,2245,2318,2621,2026,1623],ppto2026:Array(12).fill(2253),real2026:[2128]}};
+    const debtEvoData={months:["Ene 25","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic","Ene 26"],series:[{name:"Col WK",color:"rgba(30,58,95,0.85)",values:[65126,65039,63343,63326,63319,63295,56067,56067,56182,62259,62344,63344,69544]},{name:"Col Act. Fijos",color:"rgba(59,123,181,0.85)",values:[1609,1346,1250,1250,1250,1250,769,769,1816,1912,1912,1528,1432]},{name:"Inv. Col en MX",color:"rgba(100,116,139,0.85)",values:[33360,32961,33541,33591,33190,66429,33239,33239,33239,33239,33239,33239,33239]},{name:"MX. WK",color:"rgba(148,163,184,0.85)",values:[12719,12719,14464,18852,18628,22383,22988,22101,21223,26474,27484,32085,35183]}]};
+    const ratesEvoData={col:[10.15,9.89,9.89,10.21,10.21,10.30,10.30,10.20,10.23,9.95,9.95,9.94,10.41],mx:[6.93,6.93,6.89,6.81,6.81,6.87,6.87,6.87,6.95,6.80,6.80,6.51,7.20]};
+    const marginData={"sulfurico":{name:"Negocio SULFURICO",real2025:[40.3,43.1,40.3,44.0,34.9,26.6,36.7,33.9,37.5,40.0,45.7,42.6],ppto2026:Array(12).fill(38.9),real2026:[40.7],acum:"40,7%",acum2025:"37,0%"},"sulfonico":{name:"Negocio ACIDO SULFONICO",real2025:[12.0,13.6,17.3,18.0,16.0,11.0,17.0,11.0,13.4,12.9,13.7,15.0],ppto2026:Array(12).fill(15.3),real2026:[13.5],acum:"13,5%",acum2025:"14,2%"},"alcoholes":{name:"Negocio ALCOHOLES",real2025:[17.9,14.0,16.0,17.0,18.0,14.0,18.0,16.0,13.0,13.0,11.0,10.0],ppto2026:Array(12).fill(12.8),real2026:[9.5],acum:"9,5%",acum2025:"20,0%"}};
+    const wkData={
+        "qbc":{activos:[16702,17297,19658,18345,18152,17266,19058,20398,21738,21837,21478,21720,28653],cxc:[5215,5159,5789,5540,5064,5049,6235,5752,6641,6265,6358,6842,6882],inv:[10065,10243,10333,10186,11856,11720,12343,13959,14634,14852,14408,14370,19056],caja:[1421,1895,3535,2619,1233,497,480,686,463,720,712,508,2715],pasivos:[-853,-805,-462,-242,-929,-1073,-1640,-971,-1391,-1154,-1486,-528,-1487],wk:[15849,16492,19195,18103,17223,16193,17419,19427,20347,20683,19992,21192,27165]},
+        "ibc":{activos:[16063,15926,16286,15959,18540,19274,18771,18504,18735,19640,22372,22149,22534],cxc:[10190,10410,10594,10350,10962,12078,11062,10084,10505,9394,10611,10785,10871],inv:[4843,5253,5107,5479,6433,6713,7215,7770,8042,9539,11052,11253,11310],caja:[1031,263,585,130,1145,482,494,650,188,707,709,112,353],pasivos:[-1140,-1493,-1462,-234,-737,-489,-1496,-1531,-2210,-1385,-1658,-1955,-1624],wk:[14923,14433,14824,15725,17803,18785,17275,16973,16525,18255,20714,20195,20910]},
+        "qc":{activos:[114841,122112,113693,131162,133685,133357,125646,127879,126529,125866,121780,123446,125740],cxc:[59867,59089,58752,65146,59494,55504,63884,66768,66345,66755,64673,60976,63255],inv:[51669,56586,48298,52265,56074,57432,51844,57499,59454,56861,54934,59981,61177],caja:[3305,6437,6643,13750,18117,20421,9918,3612,730,2250,2174,2490,1308],pasivos:[-36130,-40954,-40445,-52407,-53505,-54950,-53985,-53949,-55217,-51587,-48883,-55035,-49440],wk:[78711,81158,73248,78755,80180,78407,71661,73930,71312,74279,72898,68411,76301]},
+        "total":{activos:[148753,156235,150185,166822,169007,168265,161843,166781,167002,167342,165630,167316,176927],cxc:[76106,75508,75562,82088,75520,72631,81181,82605,83490,82414,81642,78602,81008],inv:[66577,72082,63739,67930,74363,75866,71402,79228,82130,81251,80394,85604,91543],caja:[6070,8645,10884,16805,19123,19769,9261,4948,1381,3677,3594,3110,4376],pasivos:[-38975,-43634,-42697,-52993,-55171,-56512,-57121,-56451,-58817,-54126,-52027,-57518,-52552],wk:[109778,112601,107488,113829,113836,111753,104723,110330,108185,113216,113603,109797,124375]},
+        "inv_total":{categories:["Ecovitta","MAT/REPUESTOS","AZUFRE","H2SO4","LAB","A. SULFONICO","ALCOHOLES","SULPHEX"],series:[[2289,2199,1906,1560,2086,2087,1078,1025,1026,1027,1028,1013,1014],[9294,12621,11279,9814,14087,13872,13901,14107,13556,13567,13751,14226,14170],[10520,10661,10464,9680,9223,9685,10716,12658,14045,15800,16548,16921,21908],[846,1145,1086,2322,1899,1871,2326,2362,2111,2124,2922,2091,1797],[16407,21401,11002,21083,23996,23699,17913,18120,20568,10866,9510,15532,18862],[6142,4867,5077,4007,6647,6393,5465,5052,4652,3778,6839,6363,4548],[16652,18297,18686,15758,12601,14821,15853,21927,22640,30755,26233,23724,24499],[4425,4005,4237,3706,3707,3708,4150,3977,3529,3838,4365,5734,4746]],colors:["#4a235a","#7f8c8d","#f9a825","#fbc02d","#154360","#2980b9","#1b5e20","#4caf50"]}
+    };
+
+    const carteraData={months:["Ene 25","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic","Ene 26"],series:[{name:"Corriente",color:"#1565c0",values:[62369,64090,63004,65846,61419,55024,63765,65556,69224,69482,63002,60412,63662]},{name:"De 1 a 30",color:"#4caf50",values:[9742,6933,9297,12569,11097,10952,12474,12765,10769,8822,13363,12055,13197]},{name:"De 31 a 60",color:"#fbc02d",values:[2434,2952,1959,1650,2116,5694,3644,2690,2540,2724,3596,3448,3312]},{name:"De 61 a 90",color:"#f57c00",values:[878,993,491,1229,552,830,1322,1797,727,1643,1888,2285,1210]},{name:"De 91 a 120",color:"#c62828",values:[751,539,810,793,1695,1315,1007,740,952,891,1441,1721,942]}],totals:[76174,75507,75562,82087,76879,73816,82213,83549,84211,83561,83291,79921,82323],rowTotals:[763393,82944,26524,11491,2305],pctSano:[95,94,96,96,94,94,93,94,95,94,92,91,93],grandTotal:886657,avgPct:95};
+    const rotacionData={months:["Ene 25","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic","Ene 26"],empresas:[{id:'qbc',name:"QBC",color:"#2196f3",ventas:[3588,2986,3298,3359,2786,2425,3658,2983,3633,4490,3609,3738,4336],cartera:[5215,5159,5395,5540,5064,5049,6235,5752,6105,6265,6358,6842,6882],dias:[52,53,59,56,57,65,62,51,61,52,49,52,53],prom:46},{id:'ibc',name:"IBC",color:"#4caf50",ventas:[4542,4198,4556,4095,4877,4295,3409,3545,3987,4251,4833,3484,5309],cartera:[10258,10410,10390,10350,10962,12078,11109,10084,10429,9394,10483,10785,10871],dias:[73,73,73,72,70,73,73,72,77,70,72,77,72],prom:75},{id:'qc',name:"QC",color:"#f44336",ventas:[23655,25157,25634,24145,21160,20310,24316,20512,21073,23857,22156,18589,23838],cartera:[59867,59089,58752,65146,59494,55504,63884,66768,66345,66755,64673,59112,63255],dias:[87,83,76,80,72,72,80,85,86,80,87,82,88],prom:83},{id:'eco',name:"ECO",color:"#9c27b0",ventas:[384,260,508,319,563,289,469,225,652,507,704,329,479],cartera:[834,850,1025,1051,1359,1185,984,944,1333,1147,1518,1319,1315],dias:[95,91,80,87,88,91,67,86,89,75,73,77,78],prom:75},{id:'tot',name:"TOTAL",color:"#1a237e",ventas:[32170,32601,33996,31918,29386,27319,31852,27265,29345,33105,31302,26139,33963],cartera:[76174,75508,75562,82087,76879,73816,82213,83549,84211,83561,83031,78057,82323],dias:[81,78,74,76,70,72,78,81,82,80,79,82,81],prom:78}]};
+
+    const clientDetails={"Surfactantes":[{name:"Stepan",y2025:[417.8,336.9,285.6,270.2,373.6,356.7,288.5,317.0,367.0,304.9,188.2,210.1],ppto2026:Array(12).fill(300.5),real2026:[305.0]},{name:"Quimicos del cauca",y2025:[906,824,953,974,0,872,1121,561,984,748,865,900],ppto2026:Array(12).fill(934),real2026:[757]}],"Trat. Aguas":[{name:"Cliente Principal",y2025:[1055,997,1092,1112,440,733,1148,727,835,951,962,834],ppto2026:Array(12).fill(833),real2026:[898]}],"Baterías":[{name:"ACUMULADORES DUNCAN CA",y2025:[119,60,150,90,0,59,149,148,208,268,149,119],ppto2026:Array(12).fill(136),real2026:[238]},{name:"BATERIAS WILLARD S.A",y2025:[159,223,256,224,160,201,68,254,170,228,398,331],ppto2026:Array(12).fill(211),real2026:[353]},{name:"CLARIOS ANDINA S. A. S.",y2025:[612,579,645,581,224,514,483,485,549,483,451,389],ppto2026:Array(12).fill(532),real2026:[450]}]};
+    const executionDetails={"Venezuela":{0:[{name:"NADIOR CORP",ppto:180,real:120,pct:67,var:-60},{name:"MULTISERVICIOS LEVEL PLUS",ppto:40,real:90,pct:224,var:50},{name:"LA GALERIA DEL QUIMICO",ppto:30,real:30,pct:100,var:0},{name:"ADYAR INDUSTRIES CA",ppto:30,real:30,pct:100,var:0},{name:"STARK INDUSTRIAS",ppto:3,real:30,pct:1201,var:28},{name:"GLOBAL IMPORT",ppto:3,real:30,pct:1198,var:27},{name:"SUMICHEM INT",ppto:25,real:null,pct:0,var:-25},{name:"CHEMICAL DE VZLA",ppto:15,real:null,pct:0,var:-15},{name:"BETACHEMICAL",ppto:15,real:null,pct:0,var:-15},{name:"Otros",ppto:58,real:null,pct:0,var:-58},{name:"Total general",ppto:398,real:335,pct:84,var:-63,isTotal:true}]},"Distribuidores":{0:[{name:"CONQUIMICA",ppto:85,real:52,pct:61,var:-33},{name:"ALKEN SAS",ppto:8,real:8,pct:100,var:0},{name:"QUIMICOS PACIFICO",ppto:6,real:8,pct:126,var:2},{name:"LINDET QUIMICAS",ppto:8,real:null,pct:0,var:-8},{name:"DISAN",ppto:8,real:null,pct:0,var:-8},{name:"PROQUIDENAR",ppto:1,real:null,pct:0,var:-1},{name:"Total general",ppto:116,real:68,pct:58,var:-49,isTotal:true}]}};
+
+    const formatOneDecimal=n=>n!=null?n.toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1}):'';
+    const formatNoDecimal=n=>n!=null?Math.round(n).toLocaleString('es-CO'):'';
+    const getAccumulated=arr=>{if(!arr)return[];let acc=[],sum=0;for(let i=0;i<arr.length;i++){if(arr[i]==null){acc.push(undefined);continue;}sum+=arr[i];acc.push(sum);}return acc;};
+
+    function drawChartStatic(data,container,entityName='',isIndividualClient=false){
+        if(!container)return; const w=container.clientWidth,h=container.clientHeight,pad=40,padL=75;
+        let vals=[...(data.y2025||[]),...(data.ppto2026||[]),...(data.real2026||[])].filter(v=>v!=null);
+        const rMax=Math.max(...vals,0),rMin=Math.min(0,...vals),range=rMax-rMin;
+        let step=range<=50?10:range<=250?50:range<=600?100:range<=1500?250:range<=3500?500:range<=7000?1000:2000;
+        const minV=Math.floor(rMin/step)*step; let maxV=Math.ceil(rMax/step)*step;
+        if((maxV-rMax)/step<0.1&&range>0)maxV+=step;
+        const aH=h-2*pad,aW=w-pad-padL,segW=aW/12,totR=maxV-minV||1;
+        const getY=v=>(h-pad)-((v-minV)/totR)*aH,getX=i=>padL+(i*segW)+(segW/2);
+        let svg=`<line x1="${padL}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" class="axis-line"/><line x1="${padL}" y1="${pad}" x2="${padL}" y2="${h-pad}" class="axis-line"/>`;
+        if(minV<0)svg+=`<line x1="${padL}" y1="${getY(0)}" x2="${w-pad}" y2="${getY(0)}" class="axis-line" style="stroke:#666;stroke-width:1.5;"/>`;
+        for(let v=minV;v<=maxV;v+=step){
+            const y=getY(v);if(Math.abs(y-(h-pad))>1)svg+=`<line x1="${padL}" y1="${y}" x2="${w-pad}" y2="${y}" class="grid-line"/>`;
+            svg+=`<text x="${padL-10}" y="${y+5}" class="chart-label" style="text-anchor:end;font-size:14px;font-weight:700;">${Math.round(v).toLocaleString('es-CO')}</text>`;
+        }
+        if(data.y2025&&data.y2025.length>0){
+            let p=""; data.y2025.forEach((v,i)=>{if(v==null)return;p+=`${getX(i)},${getY(v)} `;svg+=`<circle cx="${getX(i)}" cy="${getY(v)}" r="4.5" class="chart-dot dot-2025"/>`;});
+            if(p)svg+=`<polyline points="${p}" class="chart-line line-2025"/>`;
+        }
+        if(data.ppto2026&&data.ppto2026.length>0){
+            let aP=`M ${getX(0)} ${getY(Math.max(0,minV))} `; if(minV<0&&maxV>0)aP=`M ${getX(0)} ${getY(0)} `;
+            let lX=getX(0),pPp=""; data.ppto2026.forEach((v,i)=>{if(v==null)return;let x=getX(i),y=getY(v);aP+=`L ${x} ${y} `;pPp+=`${x},${y} `;lX=x;});
+            aP+=(minV<0&&maxV>0)?`L ${lX} ${getY(0)} Z`:`L ${lX} ${getY(Math.max(0,minV))} Z`;
+            svg+=`<path d="${aP}" class="chart-area area-ppto"/>`; if(pPp)svg+=`<polyline points="${pPp}" class="chart-line line-ppto" stroke-dasharray="4,4"/>`;
+        }
+        if(data.real2026&&data.real2026.length>0){
+            let pR=""; data.real2026.forEach((v,i)=>{
+                if(v==null)return;pR+=`${getX(i)},${getY(v)} `;svg+=`<circle cx="${getX(i)}" cy="${getY(v)}" r="6" fill="#ffb74d" stroke="#fff" stroke-width="2.5"/>`;
+                let yO=(data.y2025&&data.y2025[i]!=null&&v<data.y2025[i])?30:-20;
+                svg+=`<text x="${getX(i)}" y="${getY(v)+yO}" class="chart-label" style="font-weight:900;fill:#ef6c00;font-size:15px;text-shadow:0 1px 2px rgba(255,255,255,0.8);">${formatNoDecimal(v)}</text>`;
+            });
+            if(pR)svg+=`<polyline points="${pR}" class="chart-line line-real"/>`;
+        }
+        ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"].forEach((m,i)=>{svg+=`<text x="${getX(i)}" y="${h-pad+25}" class="chart-label" style="font-size:13px;font-weight:700;">${m}</text>`;});
+        let hA=!isIndividualClient&&(clientDetails[entityName]||executionDetails[entityName]),aT=clientDetails[entityName]?'client':'exec';
+        for(let i=0;i<12;i++){
+            let aA=hA?(aT==='client'?`onclick="showClientDetails('${entityName}')"`:`onclick="showExecutionDetails('${entityName}',${i})"`):'';
+            svg+=`<rect x="${padL+(i*segW)}" y="${pad}" width="${segW}" height="${aH}" fill="transparent" style="${hA?'cursor:pointer;':''}" ${aA} onmouseover="this.style.fill='${hA?'rgba(26,35,126,0.05)':'transparent'}'" onmouseout="this.style.fill='transparent'"></rect>`;
+        }
+        container.innerHTML=`<svg class="chart-svg">${svg}</svg>`;
+    }
+
+    function drawWaterfallAzufre(container){
+        if(!container)return; const w=container.clientWidth,h=container.clientHeight,pad={t:30,r:20,b:40,l:60};
+        const aW=w-pad.l-pad.r,aH=h-pad.t-pad.b,minY=4000,maxY=18000,range=maxY-minY,getY=v=>pad.t+aH-((v-minY)/range)*aH;
+        const data=[{l:"Inv.Inicial",v:14344,s:4000,e:14344,t:true},{l:"Compras",v:2391,s:14344,e:16735,t:false},{l:"Consumo",v:-2322,s:16735,e:14413,t:false},{l:"SO2 Stepan",v:15,s:14413,e:14428,t:false},{l:"Ventas",v:-81,s:14428,e:14347,t:false},{l:"Inv.final",v:14347,s:4000,e:14347,t:true}];
+        const segW=aW/data.length,barW=segW*0.65;
+        let svg=`<rect x="${pad.l}" y="${pad.t}" width="${aW}" height="${aH}" fill="#ebf0f5"/>`;
+        [4000,6000,8000,10000,12000,14000,16000,18000].forEach(step=>{const y=getY(step);svg+=`<line x1="${pad.l}" y1="${y}" x2="${w-pad.r}" y2="${y}" stroke="#fff" stroke-width="1.5" stroke-dasharray="2,2"/><text x="${pad.l-10}" y="${y+4}" fill="#666" font-size="12px" text-anchor="end">${(step/1000).toFixed(3)}</text>`;});
+        svg+=`<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${h-pad.b}" stroke="#ccc" stroke-width="1"/>`;
+        data.forEach((d,i)=>{
+            const x=pad.l+i*segW+(segW-barW)/2,yS=getY(d.s),yE=getY(d.e),bH=Math.abs(yE-yS),yR=Math.min(yS,yE),col=d.v>=0?'#7fae7f':'#c07e5c';
+            if(i>0){const pXE=pad.l+(i-1)*segW+(segW+barW)/2;svg+=`<line x1="${pXE}" y1="${d.t?getY(data[i-1].e):yS}" x2="${x}" y2="${d.t?getY(data[i-1].e):yS}" stroke="#aaa" stroke-width="0.8" ${d.t?'stroke-dasharray="3,3"':''}/>`;}
+            svg+=`<rect x="${x}" y="${yR}" width="${barW}" height="${Math.max(bH,1)}" fill="${col}"/><text x="${x+barW/2}" y="${d.v>=0?yR-6:yR+Math.max(bH,1)+14}" fill="#444" font-size="12px" font-weight="bold" text-anchor="middle">${d.v.toLocaleString('es-CO')}</text><text x="${x+barW/2}" y="${h-pad.b+20}" fill="#333" font-size="13px" font-weight="bold" text-anchor="middle">${d.l}</text>`;
+        });
+        container.innerHTML=`<svg width="100%" height="100%">${svg}</svg>`;
+    }
+
+    function drawCombinedChart(bData,lData,container){
+        if(!container)return; const w=container.clientWidth,h=container.clientHeight,pad=40,padL=55,padR=55;
+        const tots=bData.series[0].values.map((_,i)=>bData.series.reduce((a,s)=>a+s.values[i],0));
+        const mY1=Math.max(...tots)*1.1,mY2=14,aH=h-2*pad,aW=w-padL-padR,segW=aW/bData.months.length,barW=segW*0.75;
+        const getX=i=>padL+(i*segW)+(segW-barW)/2,getY2=v=>(h-pad)-(v/mY2)*aH;
+        let svg=`<rect x="${padL}" y="${pad}" width="${aW}" height="${aH}" fill="#f8fafc"/><line x1="${padL}" y1="${h-pad}" x2="${w-padR}" y2="${h-pad}" stroke="#1e293b" stroke-width="1.5"/><line x1="${padL}" y1="${pad}" x2="${padL}" y2="${h-pad}" stroke="#1e293b" stroke-width="1.5"/><line x1="${w-padR}" y1="${pad}" x2="${w-padR}" y2="${h-pad}" stroke="#1e293b" stroke-width="1.5"/>`;
+        for(let i=0;i<=4;i++){const y=pad+i*(aH/4);svg+=`<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="rgba(148,163,184,0.5)" stroke-dasharray="3,3"/><text x="${padL-10}" y="${y+5}" class="chart-label" style="text-anchor:end;font-size:12px;font-weight:700;">${Math.round((mY1*(1-i/4))/1000)}k</text><text x="${w-padR+10}" y="${y+5}" class="chart-label" style="text-anchor:start;font-size:12px;font-weight:700;">${(mY2*(1-i/4)).toFixed(0)}%</text>`;}
+        let topL='';
+        bData.months.forEach((m,i)=>{
+            let cY=h-pad,x=getX(i),xC=x+barW/2; svg+=`<text x="${xC}" y="${h-pad+22}" class="chart-label" style="font-size:10.5px;font-weight:700;text-anchor:middle;">${m}</text>`;
+            bData.series.forEach(s=>{
+                let hh=(s.values[i]/mY1)*aH;
+                if(hh>0){
+                    svg+=`<g class="bar-segment"><rect x="${x}" y="${cY-hh}" width="${barW}" height="${hh}" fill="${s.color}" class="sb-chart-svg"/><title>${s.name}: $${Math.round(s.values[i]).toLocaleString('es-CO')} Mill</title></rect>`;
+                    cY-=hh;
+                }
+            });
+            if(tots[i]>0)topL+=`<text x="${xC}" y="${(h-pad)-(tots[i]/mY1)*aH-8}" fill="var(--text-primary)" style="font-family:'Inter',sans-serif;font-size:11.5px;font-weight:900;text-anchor:middle;paint-order:stroke;stroke:#ffffff;stroke-width:4px;stroke-linejoin:round;">${Math.round(tots[i]/1000)}k</text>`;
+        });
+        let pC="",pM=""; lData.col.forEach((v,i)=>{pC+=`${getX(i)+barW/2},${getY2(v)} `;}); lData.mx.forEach((v,i)=>{pM+=`${getX(i)+barW/2},${getY2(v)} `;});
+        svg+=`<polyline points="${pC}" stroke="#f97316" stroke-width="3" fill="none"/><polyline points="${pM}" stroke="#16a34a" stroke-width="3" fill="none"/>`;
+        lData.col.forEach((v,i)=>{
+            svg+=`<circle cx="${getX(i)+barW/2}" cy="${getY2(v)}" r="4.5" fill="#f97316" stroke="#fff" stroke-width="1.5"/>`;
+            if (i===lData.col.length-1) svg+=`<text x="${getX(i)+barW/2}" y="${getY2(v)-8}" fill="#c2410c" style="font-family:'Inter',sans-serif;font-weight:900;font-size:10.5px;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;">${v.toFixed(2)}%</text>`;
+        });
+        lData.mx.forEach((v,i)=>{
+            svg+=`<circle cx="${getX(i)+barW/2}" cy="${getY2(v)}" r="4.5" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>`;
+            if (i===lData.mx.length-1) svg+=`<text x="${getX(i)+barW/2}" y="${getY2(v)+14}" fill="#15803d" style="font-family:'Inter',sans-serif;font-weight:900;font-size:10.5px;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;">${v.toFixed(2)}%</text>`;
+        });
+        container.innerHTML=`<svg class="chart-svg">${svg}${topL}</svg>`;
+    }
+
+    function drawMarginChart(data,container){
+        if(!container)return; const w=container.clientWidth,h=container.clientHeight,pad=40,padL=55;
+        const aV=[...data.real2025,...data.ppto2026,...data.real2026],mV=Math.ceil(Math.max(...aV)/10)*10+5,minV=0,aH=h-2*pad;
+        const getX=i=>padL+i*((w-pad-padL)/12)+10,getY=v=>(h-pad)-(v/mV)*aH;
+        let svg=`<line x1="${padL}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" class="axis-line"/><line x1="${padL}" y1="${pad}" x2="${padL}" y2="${h-pad}" class="axis-line"/>`;
+        for(let i=0;i<=5;i++){const v=i*(mV/5),y=getY(v);svg+=`<line x1="${padL}" y1="${y}" x2="${w-pad}" y2="${y}" class="grid-line"/><text x="${padL-10}" y="${y+5}" class="chart-label" style="text-anchor:end;font-size:14px;font-weight:700;">${formatOneDecimal(v)}%</text>`;}
+        if(data.ppto2026&&data.ppto2026.length>0){let aP=`M ${getX(0)} ${h-pad} `;data.ppto2026.forEach((v,i)=>{aP+=`L ${getX(i)} ${getY(v)} `;});aP+=`L ${getX(data.ppto2026.length-1)} ${h-pad} Z`;svg+=`<path d="${aP}" class="chart-area" fill="#81c784" fill-opacity="0.3"/>`;}
+        const drawL=(vs,c,d)=>{let p="";vs.forEach((v,i)=>{p+=`${getX(i)},${getY(v)} `;svg+=`<circle cx="${getX(i)}" cy="${getY(v)}" r="4.5" fill="${c}"/>`;if(c==='#ffb74d')svg+=`<text x="${getX(i)}" y="${getY(v)-15}" class="chart-label" style="font-weight:900;fill:${c};font-size:16px;">${formatOneDecimal(v)}%</text>`;});svg+=`<polyline points="${p}" stroke="${c}" stroke-dasharray="${d||'none'}" stroke-width="3" fill="none"/>`;};
+        drawL(data.real2025,"#9fa8da","4,4"); drawL(data.real2026,"#ffb74d");
+        ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"].forEach((m,i)=>{svg+=`<text x="${getX(i)}" y="${h-pad+25}" class="chart-label" style="font-size:13px;font-weight:700;">${m}</text>`;});
+        container.innerHTML=`<svg class="chart-svg">${svg}</svg>`;
+    }
+
+    function renderMarginView(key){
+        if(!marginData||!marginData[key])return; const d=marginData[key];
+        if(getId('margin-real-val')){getId('margin-real-val').innerText=formatOneDecimal(d.real2026[0])+"%";getId('margin-real-val').nextElementSibling.innerText=d.name.replace("Negocio ","");}
+        if(getId('margin-ppto-val'))getId('margin-ppto-val').innerText=formatOneDecimal(d.ppto2026[0])+"%";
+        if(getId('margin-acum-val'))getId('margin-acum-val').innerText=d.acum;
+        document.querySelectorAll('#slide-16 .tab-btn').forEach(b=>{b.classList.remove('active');if(b.innerText.toLowerCase()===(key==='sulfurico'?'sulfúrico':key==='sulfonico'?'sulfónico':key))b.classList.add('active');});
+        if(getId('chartMargin')){getId('chartMargin').innerHTML='';drawMarginChart(d,getId('chartMargin'));}
+        if(getId('tableMargin')){
+            let h=`<colgroup><col style="width:100px;">${Array(12).fill('<col>').join('')}</colgroup><thead><tr><th style="text-align:left;">Mes</th>${monthShorts.map(m=>`<th>${m}</th>`).join('')}<th>YTD</th></tr></thead><tbody>`;
+            h+=`<tr><td style="color:#9fa8da;font-weight:600;text-align:left;">Real 2025</td>${d.real2025.map(v=>`<td>${formatOneDecimal(v)}%</td>`).join('')}<td style="font-weight:bold;">${d.acum2025}</td></tr>`;
+            h+=`<tr><td style="color:#81c784;font-weight:600;text-align:left;">Ppto 2026</td>${d.ppto2026.map(v=>`<td>${formatOneDecimal(v)}%</td>`).join('')}<td style="font-weight:bold;">-</td></tr>`;
+            h+=`<tr><td style="color:#ffb74d;font-weight:600;text-align:left;">Real 2026</td>${Array(12).fill(0).map((_,i)=>`<td>${i<d.real2026.length?formatOneDecimal(d.real2026[i])+'%':'-'}</td>`).join('')}<td style="color:#ffb74d;font-weight:bold;">${d.acum}</td></tr></tbody>`;
+            getId('tableMargin').innerHTML=h;
+        }
+    }
+
+    function renderWKView(key){
+        const d=wkData[key];
+        if(getId('wk-chart-title'))getId('wk-chart-title').innerText=key==='inv_total'?'Composición de Inventario':'Estructura Operativa (Activos vs Pasivos vs WK Neto)';
+        document.querySelectorAll('#slide-17 .tab-btn').forEach(b=>{b.classList.remove('active');if(b.innerText.toLowerCase().includes(key.replace('_',' ')))b.classList.add('active');});
+        
+        if(key==='inv_total'){
+            if(getId('chartWK')){
+                getId('chartWK').innerHTML=''; drawInvChart(d,getId('chartWK')); 
+                if(getId('chartWK').nextElementSibling){
+                    getId('chartWK').nextElementSibling.innerHTML=d.categories.map((c,i)=>`<div class="sb-legend-item"><div class="sb-legend-box" style="background:${d.colors[i]};"></div> ${c}</div>`).join('');
+                }
+            }
+            if(getId('tableWK')){
+                getId('tableWK').className="aligned-table";
+                let ht=`<colgroup><col style="width:140px;">${wkMonths.map(()=>'<col>').join('')}</colgroup><thead><tr><th style="text-align:left;">Categoría</th>${wkMonths.map(m=>`<th>${m}</th>`).join('')}</tr></thead><tbody>`;
+                let tots=Array(13).fill(0);
+                d.series.forEach((r,i)=>{
+                    ht+=`<tr><td style="text-align:left;font-weight:600;"><span style="display:inline-block;width:10px;height:10px;background:${d.colors[i]};margin-right:5px;"></span>${d.categories[i]}</td>`;
+                    r.forEach((v,j)=>{ht+=`<td>${v.toLocaleString('es-CO')}</td>`;tots[j]+=v;});ht+=`</tr>`;
+                });
+                ht+=`<tr class="total-row"><td style="text-align:left;">TOTAL INV.</td>${tots.map(v=>`<td>${v.toLocaleString('es-CO')}</td>`).join('')}</tr></tbody>`;
+                getId('tableWK').innerHTML=ht;
+            } 
+            return; 
+        }
+
+        if(getId('chartWK')){
+            getId('chartWK').innerHTML=''; drawWKChart(d,getId('chartWK'));
+            if(getId('chartWK').nextElementSibling){
+                if (d.cxc && d.inv && d.caja) { 
+                    getId('chartWK').nextElementSibling.innerHTML=`<div class="sb-legend-item"><div class="sb-legend-box" style="background:#81c784;"></div> CXC</div><div class="sb-legend-item"><div class="sb-legend-box" style="background:#43a047;"></div> Inventario</div><div class="sb-legend-item"><div class="sb-legend-box" style="background:#2e7d32;"></div> Caja</div><div class="sb-legend-item"><div class="sb-legend-box" style="background:#ef5350;"></div> Pasivos (-)</div><div class="sb-legend-line" style="border-top:2px solid #1a237e;margin-left:10px;"></div><span style="font-size:0.7rem;">WK Neto</span>`; 
+                } else { 
+                    getId('chartWK').nextElementSibling.innerHTML=`<div class="sb-legend-item"><div class="sb-legend-box" style="background:#4caf50;"></div> Activos Op. (+)</div><div class="sb-legend-item"><div class="sb-legend-box" style="background:#ef5350;"></div> Pasivos Op. (-)</div><div class="sb-legend-line" style="border-top:2px solid #1a237e;margin-left:10px;"></div><span style="font-size:0.7rem;">WK Neto</span>`; 
+                }
+            }
+        }
+        
+        if(getId('tableWK')){
+            getId('tableWK').className="aligned-table"; 
+            let ht=`<colgroup><col style="width:100px;">${wkMonths.map(()=>'<col>').join('')}</colgroup><thead><tr><th style="text-align:left;">Rubro</th>${wkMonths.map(m=>`<th>${m}</th>`).join('')}</tr></thead><tbody>`;
+            ht+=`<tr><td style="color:#4caf50;font-weight:600;">Activos Op. (+)</td>${d.activos.map(v=>`<td>${v.toLocaleString('es-CO')}</td>`).join('')}</tr>`;
+            if(d.cxc)ht+=`<tr style="background:#fcfcfc;"><td style="text-align:left;font-size:0.7rem;">↳ CXC</td>${d.cxc.map(v=>`<td style="font-size:0.7rem;">${v.toLocaleString('es-CO')}</td>`).join('')}</tr>`;
+            if(d.inv)ht+=`<tr style="background:#fcfcfc;"><td style="text-align:left;font-size:0.7rem;">↳ Inv. $</td>${d.inv.map(v=>`<td style="font-size:0.7rem;">${v.toLocaleString('es-CO')}</td>`).join('')}</tr>`;
+            if(d.caja)ht+=`<tr style="background:#fcfcfc;"><td style="text-align:left;font-size:0.7rem;">↳ CAJA</td>${d.caja.map(v=>`<td style="font-size:0.7rem;">${v.toLocaleString('es-CO')}</td>`).join('')}</tr>`;
+            ht+=`<tr><td style="color:#ef5350;font-weight:600;">Pasivos Op. (-)</td>${d.pasivos.map(v=>`<td>${v.toLocaleString('es-CO')}</td>`).join('')}</tr><tr class="total-row"><td>WK Neto</td>${d.wk.map(v=>`<td>${v.toLocaleString('es-CO')}</td>`).join('')}</tr></tbody>`;
+            getId('tableWK').innerHTML=ht;
+        }
+    }
+
+    function drawInvChart(data,container){
+        if(!container)return; const w=container.clientWidth,h=container.clientHeight,pad=40,padL=60,padR=20;
+        const tots=Array(13).fill(0); data.series.forEach(r=>{r.forEach((v,j)=>{tots[j]+=v;});});
+        const rMax=Math.max(...tots); let step=rMax>120000?30000:rMax<=50000?10000:20000;
+        const maxV=Math.ceil(rMax/step)*step,minV=0,tR=maxV-minV,aH=h-2*pad,aW=w-padL-padR,sW=aW/tots.length,bW=sW*0.7;
+        const getX=i=>padL+(i*sW)+(sW/2),getY=v=>(h-pad)-(v/tR)*aH;
+        let svg=`<line x1="${padL}" y1="${h-pad}" x2="${w-padR}" y2="${h-pad}" stroke="#1e293b" stroke-width="1.5"/><line x1="${padL}" y1="${pad}" x2="${padL}" y2="${h-pad}" stroke="#1e293b" stroke-width="1.5"/>`;
+        for(let v=0;v<=maxV;v+=step){
+            const y=getY(v); if(v>0)svg+=`<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="rgba(100,116,139,0.45)" stroke-dasharray="4,2" stroke-width="1.5"/>`;
+            svg+=`<text x="${padL-10}" y="${y+4}" class="chart-label" style="text-anchor:end;font-size:12px;font-weight:800;fill:#475569;">${Math.round(v/1000)}k</text>`;
+        }
+        for(let j=0;j<13;j++){
+            let x=getX(j),cY=h-pad;
+            data.series.forEach((r,i)=>{
+                let v=r[j],hh=(v/tR)*aH;
+                if(hh>0){svg+=`<rect x="${x-bW/2}" y="${cY-hh}" width="${bW}" height="${Math.max(hh,0.5)}" fill="${data.colors[i]}" opacity="0.95"><title>${data.categories[i]}: ${v.toLocaleString('es-CO')}</title></rect>`;if(hh>15)svg+=`<text x="${x}" y="${cY-hh/2+4}" fill="#fff" style="font-size:10px;font-weight:bold;text-anchor:middle;pointer-events:none;">${Math.round(v/1000)}k</text>`;cY-=hh;}
+            });
+            svg+=`<text x="${x}" y="${cY-6}" fill="var(--text-primary)" style="font-size:11.5px;font-weight:800;text-anchor:middle;">${Math.round(tots[j]/1000)}k</text><text x="${x}" y="${h-pad+22}" class="chart-label" style="font-size:10.5px;font-weight:700;text-anchor:middle;">${wkMonths[j]}</text>`;
+        }
+        container.innerHTML=`<svg class="chart-svg">${svg}</svg>`;
+    }
+
+    function drawWKChart(data,container){
+        if(!container)return; const w=container.clientWidth,h=container.clientHeight,pad=40,padL=100,padR=20;
+        const aV=[...data.activos,...data.pasivos,...data.wk],maxV=Math.max(...aV)*1.1,minV=Math.min(...aV)*1.1,tR=maxV-minV;
+        const aH=h-2*pad,aW=w-padL-padR,sW=aW/data.activos.length,bW=sW*0.7,getX=i=>padL+(i*sW)+(sW/2),getY=v=>(h-pad)-((v-minV)/tR)*aH,yZ=getY(0);
+        let svg=`<line x1="${padL}" y1="${h-pad}" x2="${w-padR}" y2="${h-pad}" class="axis-line"/><line x1="${padL}" y1="${pad}" x2="${padL}" y2="${h-pad}" class="axis-line"/><line x1="${padL}" y1="${yZ}" x2="${w-padR}" y2="${yZ}" class="axis-line" style="stroke:#1a1a1a;stroke-width:1.5;stroke-dasharray:4;"/>`;
+        for(let i=0;i<=4;i++){const v=minV+i*(tR/4),y=getY(v);svg+=`<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" class="grid-line"/><text x="${padL-10}" y="${y+5}" class="chart-label" style="text-anchor:end;font-size:12px;font-weight:700;">${Math.round(v/1000)}k</text>`;}
+        let lP="";
+        data.activos.forEach((v,i)=>{
+            let x=getX(i),hA=Math.abs(getY(v)-yZ);
+            if(data.caja&&data.inv&&data.cxc){
+                let cY=yZ;[{v:data.caja[i],c:"#2e7d32",l:"Caja"},{v:data.inv[i],c:"#43a047",l:"Inv"},{v:data.cxc[i],c:"#81c784",l:"CXC"}].forEach(c=>{let hc=Math.abs(getY(c.v)-yZ);cY-=hc;svg+=`<rect x="${x-bW/2}" y="${cY}" width="${bW}" height="${Math.max(hc,0)}" fill="${c.c}" opacity="0.95"><title>${c.l}: ${formatNoDecimal(c.v)}</title></rect>`;});
+                if(hA>22)svg+=`<text x="${x}" y="${cY-6}" fill="var(--text-primary)" style="font-size:11px;font-weight:800;text-anchor:middle;">${Math.round(v/1000)}k</text>`;
+            }else{
+                svg+=`<rect x="${x-bW/2}" y="${v>=0?getY(v):yZ}" width="${bW}" height="${hA}" fill="#4caf50" opacity="0.85"><title>Activos: ${formatNoDecimal(v)}</title></rect>`;
+                if(hA>22)svg+=`<text x="${x}" y="${(v>=0?getY(v):yZ)+(hA/2)+5}" fill="#fff" style="font-size:13px;font-weight:800;text-anchor:middle;">${Math.round(v/1000)}k</text>`;
+            }
+            let vP=data.pasivos[i],hP=Math.abs(getY(vP)-yZ),yP=vP>=0?getY(vP):yZ;
+            svg+=`<rect x="${x-bW/2}" y="${yP}" width="${bW}" height="${hP}" fill="#ef5350" opacity="0.85"><title>Pasivos: ${formatNoDecimal(vP)}</title></rect>`;
+            lP+=`${x},${getY(data.wk[i])} `; svg+=`<text x="${x}" y="${h-pad+22}" class="chart-label" style="font-size:10.5px;font-weight:700;text-anchor:middle;">${wkMonths[i]}</text>`;
+        });
+        svg+=`<polyline points="${lP}" class="chart-line" style="stroke:#1a237e;stroke-width:3;fill:none;"/>`;
+        data.wk.forEach(v=>{svg+=`<circle cx="${getX(data.wk.indexOf(v))}" cy="${getY(v)}" r="4.5" fill="#1a237e" stroke="#fff" stroke-width="1.5"/>`;});
+        container.innerHTML=`<svg class="chart-svg">${svg}</svg>`;
+    }
+
+    function drawCarteraChart(data,container){
+        if(!container)return; const w=container.clientWidth,h=container.clientHeight,pad=40,padL=55,padR=55;
+        const mY1=100000,mY2=80,mY3=100,aH=h-2*pad,aW=w-padL-padR,sW=aW/data.months.length,bW=sW*0.7,getX=i=>padL+(i*sW)+(sW-bW)/2,getY1=v=>(h-pad)-(v/mY1)*aH,getY2=v=>(h-pad)-((v-mY2)/(mY3-mY2))*aH;
+        let svg=`<line x1="${padL}" y1="${h-pad}" x2="${w-padR}" y2="${h-pad}" stroke="#1e293b" stroke-width="1.5"/><line x1="${padL}" y1="${pad}" x2="${padL}" y2="${h-pad}" stroke="#1e293b" stroke-width="1.5"/><line x1="${w-padR}" y1="${pad}" x2="${w-padR}" y2="${h-pad}" stroke="#1e293b" stroke-width="1.5"/>`;
+        for(let i=0;i<=5;i++){const v=i*(mY1/5),y=getY1(v);svg+=`<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="rgba(148,163,184,0.5)" stroke-dasharray="3,3"/><text x="${padL-10}" y="${y+5}" style="text-anchor:end;font-size:12px;font-weight:700;fill:var(--text-secondary);">${Math.round(v/1000)}k</text>`;}
+        for(let i=0;i<=4;i++){const v=mY2+i*((mY3-mY2)/4),y=getY2(v);svg+=`<text x="${w-padR+10}" y="${y+5}" style="text-anchor:start;font-size:12px;font-weight:700;fill:var(--text-secondary);">${v}%</text>`;}
+        let bTops=[],tL='';
+        data.months.forEach((m,i)=>{
+            let cY=h-pad,x=getX(i),xC=x+bW/2; svg+=`<text x="${xC}" y="${h-pad+22}" style="font-size:10.5px;font-weight:700;text-anchor:middle;fill:var(--text-secondary);">${m}</text>`;
+            data.series.forEach(s=>{
+                let hh=(s.values[i]/mY1)*aH;
+                if(hh>0){let fH=Math.max(hh,0.5);svg+=`<g class="bar-segment"><rect x="${x}" y="${cY-fH}" width="${bW}" height="${fH}" fill="${s.color}"><title>${s.name}: $${s.values[i].toLocaleString('es-CO')} Mill</title></rect>`;if(fH>16)svg+=`<text class="hover-label" x="${xC}" y="${cY-(fH/2)+4.5}" fill="#fff" style="font-size:10px;font-weight:bold;text-anchor:middle;">${Math.round(s.values[i]/1000)}k</text>`;svg+=`</g>`;cY-=fH;}
+            });
+            bTops.push(cY); tL+=`<text x="${xC}" y="${cY-6}" fill="var(--text-primary)" style="font-size:11px;font-weight:900;text-anchor:middle;">${Math.round(data.totals[i]/1000)}k</text>`;
+        });
+        let lP=""; data.pctSano.forEach((v,i)=>{lP+=`${getX(i)+bW/2},${getY2(v)} `;});
+        svg+=`<polyline points="${lP}" stroke="#1a237e" stroke-width="3.5" stroke-dasharray="6,4" fill="none"/>`;
+        data.pctSano.forEach((v,i)=>{
+            let xC=getX(i)+bW/2,lY=getY2(v); svg+=`<circle cx="${xC}" cy="${lY}" r="5.5" fill="#fff" stroke="#1a237e" stroke-width="2.5"/>`;
+            let yO=-14; if(Math.abs((lY+yO)-(bTops[i]-6))<18||Math.abs(lY-(bTops[i]-6))<12){yO=22;if(Math.abs((lY+yO)-(bTops[i]-6))<18)yO=-26;}
+            svg+=`<text x="${xC}" y="${lY+yO}" style="font-weight:800;fill:#1a237e;font-size:12px;text-anchor:middle;">${v}%</text>`;
+        });
+        container.innerHTML=`<svg class="chart-svg">${svg}${tL}</svg>`;
+    }
+
+    function renderCartera(){
+        if(!getId('chartCartera'))return; drawCarteraChart(carteraData,getId('chartCartera'));
+        let ht=`<colgroup><col style="width:140px;">${carteraData.months.map(()=>'<col>').join('')}<col style="width:80px;"></colgroup><thead><tr><th style="text-align:left;">Antigüedad</th>${carteraData.months.map(m=>`<th>${m}</th>`).join('')}<th style="color:var(--primary);">Total</th></tr></thead><tbody>`;
+        carteraData.series.forEach((s,i)=>{ht+=`<tr><td style="text-align:left;font-weight:600;"><span style="display:inline-block;width:10px;height:10px;background:${s.color};margin-right:5px;"></span>${s.name}</td>${s.values.map(v=>`<td>${v.toLocaleString('es-CO')}</td>`).join('')}<td style="font-weight:bold;">${carteraData.rowTotals[i].toLocaleString('es-CO')}</td></tr>`;});
+        ht+=`<tr class="total-row"><td style="text-align:left;">TOTAL</td>${carteraData.totals.map(v=>`<td>${v.toLocaleString('es-CO')}</td>`).join('')}<td style="font-weight:bold;">${carteraData.grandTotal.toLocaleString('es-CO')}</td></tr><tr style="background:#e8eaf6;"><td style="text-align:left;font-weight:bold;color:var(--primary);">% Corri + 30 días</td>${carteraData.pctSano.map(v=>`<td style="font-weight:bold;color:${v>=94?'#2e7d32':v>=92?'#f9a825':'#c62828'};">${v}%</td>`).join('')}<td style="font-weight:bold;color:var(--primary);">${carteraData.avgPct}%</td></tr></tbody>`;
+        if(getId('tableCartera'))getId('tableCartera').innerHTML=ht;
+    }
+
+    function switchCarteraTab(tId){
+        getId('tab-edades').classList.remove('active'); getId('tab-rotacion').classList.remove('active'); getId('tab-'+tId).classList.add('active');
+        document.querySelectorAll('#slide-19 .tab-btn').forEach(b=>b.classList.remove('active'));
+        document.querySelector(`#slide-19 button[onclick*="${tId}"]`).classList.add('active');
+        setTimeout(()=>{if(tId==='rotacion')renderRotacion();else if(tId==='edades')renderCartera();},50);
+    }
+
+    function renderRotacion(){
+        const d=rotacionData,c=getId('chartRotacion'),t=getId('tableRotacion');if(!c||!t)return;
+        const w=c.clientWidth,h=c.clientHeight,pad=40,padL=40,padR=30,mY=100,miY=0,aH=h-2*pad,aW=w-padL-padR,sW=aW/d.months.length,getX=i=>padL+(i*sW)+(sW/2),getY=v=>(h-pad)-((v-miY)/(mY-miY))*aH;
+        let svg=`<line x1="${padL}" y1="${h-pad}" x2="${w-padR}" y2="${h-pad}" stroke="#1e293b" stroke-width="1.5"/><line x1="${padL}" y1="${pad}" x2="${padL}" y2="${h-pad}" stroke="#1e293b" stroke-width="1.5"/>`;
+        for(let i=0;i<=5;i++){const v=miY+i*20,y=getY(v);svg+=`<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="rgba(148,163,184,0.5)" stroke-dasharray="3,3"/><text x="${padL-10}" y="${y+4}" style="text-anchor:end;font-size:11px;font-weight:700;fill:var(--text-secondary);">${v}</text>`;}
+        d.months.forEach((m,i)=>{svg+=`<text x="${getX(i)}" y="${h-pad+20}" style="font-size:10px;font-weight:700;text-anchor:middle;fill:var(--text-secondary);">${m.replace(" ","\n")}</text>`;});
+        d.empresas.forEach(e=>{
+            let p=""; e.dias.forEach((v,i)=>{p+=`${getX(i)},${getY(v)} `;});
+            svg+=`<polyline points="${p}" stroke="${e.color}" stroke-width="${e.name==='TOTAL'?3.5:2}" stroke-dasharray="${e.name==='TOTAL'?'none':'4,4'}" fill="none"/>`;
+            e.dias.forEach((v,i)=>{
+                svg+=`<circle cx="${getX(i)}" cy="${getY(v)}" r="${e.name==='TOTAL'?4.5:3.5}" fill="${e.name==='TOTAL'?'#fff':e.color}" stroke="${e.color}" stroke-width="${e.name==='TOTAL'?2:1}"/>`;
+                if(e.name==='TOTAL')svg+=`<text x="${getX(i)}" y="${getY(v)+(i%2===0?-12:(i===e.dias.length-1?-15:20))}" style="font-weight:800;fill:${e.color};font-size:11px;text-anchor:middle;">${v}</text>`;
+                else if(i===e.dias.length-1)svg+=`<text x="${getX(i)+8}" y="${getY(v)+4}" style="font-weight:700;fill:${e.color};font-size:10px;">${v}</text>`;
+            });
+        });
+        c.innerHTML=`<svg class="chart-svg">${svg}</svg>`;
+        let ht=`<thead><tr><th style="text-align:left;">Empresa</th>${d.months.map(m=>`<th>${m}</th>`).join('')}<th>Prom</th></tr></thead><tbody>`;
+        d.empresas.forEach(e=>{
+            let iT=e.name==='TOTAL';
+            ht+=`<tr class="total-row" style="cursor:pointer;background:${iT?'#e8eaf6':'#f5f7fa'};color:${iT?'var(--primary)':'inherit'};" onclick="toggleGroup('rot-${e.id}')"><td style="text-align:left;"><span id="icon-rot-${e.id}" style="display:inline-block;width:15px;color:${e.color};">▶</span><strong style="${iT?'font-weight:900;':''}">${e.name} - Días</strong></td>${e.dias.map(v=>`<td style="font-weight:bold;">${v}</td>`).join('')}<td style="font-weight:900;">${e.prom}</td></tr><tbody id="rot-${e.id}" style="display:none;background:#fafafa;"><tr><td style="text-align:left;padding-left:25px;color:var(--text-secondary);">Ventas</td>${e.ventas.map(v=>`<td style="color:var(--text-secondary);font-size:0.7rem;">${v.toLocaleString('es-CO')}</td>`).join('')}<td></td></tr><tr><td style="text-align:left;padding-left:25px;color:var(--text-secondary);">Cartera</td>${e.cartera.map(v=>`<td style="color:var(--text-secondary);font-size:0.7rem;">${v.toLocaleString('es-CO')}</td>`).join('')}<td></td></tr></tbody>`;
+        });
+        t.innerHTML=ht+`</tbody>`;
+    }
+
+    function generateAccumTable(d,c){
+        let a25=[],aP=[],aR=[],s25=0,sP=0,sR=0,ls=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+        for(let i=0;i<12;i++){s25+=d.y2025[i]||0;a25.push(s25);sP+=d.ppto2026[i]||0;aP.push(sP);if(i<(d.real2026||[]).length){sR+=d.real2026[i]||0;aR.push(sR);}else aR.push(null);}
+        const fN=n=>n!=null?n.toLocaleString('es-CO'):'-';
+        let h=`<table class="aligned-table"><colgroup><col style="width:75px;">${Array(12).fill('<col>').join('')}<col style="width:40px;"></colgroup><thead><tr><th>Acumulado</th>${ls.map(m=>`<th>${m}</th>`).join('')}<th></th></tr></thead><tbody><tr><td style="color:#9fa8da;font-weight:600;">Real '25</td>${a25.map(v=>`<td>${fN(v)}</td>`).join('')}<td></td></tr><tr><td style="color:#81c784;font-weight:600;">Ppto '26</td>${aP.map(v=>`<td>${fN(v)}</td>`).join('')}<td></td></tr><tr><td style="color:#ffb74d;font-weight:600;">Real '26</td>${aR.map(v=>`<td>${v!==null?fN(v):'-'}</td>`).join('')}<td></td></tr><tr><td style="font-weight:bold;">Cumpl. %</td>${aR.map((v,i)=>{if(v===null||!aP[i])return'<td>-</td>';let p=Math.round((v/aP[i])*100),cl=p>=100?'#2e7d32':p>=90?'#f9a825':'#c62828',ic=p>=100?'↑':p>=90?'→':'↓';return`<td style="color:${cl};font-weight:bold;">${p}%<br><span style="font-size:0.6rem">${ic}</span></td>`;}).join('')}<td></td></tr></tbody></table>`;
+        c.innerHTML=h;
+    }
+
+    function switchTab(t){const s=document.querySelector('.slide.active');if(!s)return;s.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));const tg=getId('tab-'+t);if(tg)tg.classList.add('active');s.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));const b=s.querySelector(`button[onclick*="'${t}'"]`);if(b)b.classList.add('active');}
+    function toggleGroup(g){const t=getId(g),i=getId('icon-'+g);if(t){if(t.style.display==='none'||t.style.display===''){t.style.display='table-row-group';if(i)i.innerText='▼';}else{t.style.display='none';if(i)i.innerText='▶';}}}
+    function toggleSulfView(v){getId('btn-sulf-ton').classList.toggle('active',v==='ton');getId('btn-sulf-ub').classList.toggle('active',v==='ub');getId('view-sulf-ton').style.display=v==='ton'?'block':'none';getId('view-sulf-ub').style.display=v==='ub'?'block':'none';}
+    function toggleLasView(v){if(!getId('btn-las-ton'))return;getId('btn-las-ton').classList.toggle('active',v==='ton');getId('btn-las-ub').classList.toggle('active',v==='ub');getId('view-las-ton').style.display=v==='ton'?'block':'none';getId('view-las-ub').style.display=v==='ub'?'block':'none';}
+    function toggleLessView(v){getId('btn-less-ton').classList.toggle('active',v==='ton');getId('btn-less-ub').classList.toggle('active',v==='ub');getId('view-less-ton').style.display=v==='ton'?'block':'none';getId('view-less-ub').style.display=v==='ub'?'block':'none';}
+    
+    function showTrend(k){if(!sectorTrends[k])return;currentSectorForDetails=k;let cT=k.replace('SULF_','').replace('LAS_','').replace('LESS_','');if(getId('modalTitle'))getId('modalTitle').innerText=cT+" - Tendencia";const hE=getId('trendHint');if(hE){if(clientDetails[k])hE.innerHTML="<strong style='color:var(--primary);'>👆 Haz clic en un mes para ver clientes</strong>";else if(executionDetails[k])hE.innerHTML="<strong style='color:var(--primary);'>👆 Haz clic en un mes para ver ejecución</strong>";else hE.innerText="Comparativo: 2025 vs Ppto 2026 vs Real 2026.";}if(getId('trendModal'))getId('trendModal').classList.add('show');setTimeout(()=>{if(getId('chartContainer'))drawChartStatic(sectorTrends[k],getId('chartContainer'),k,false);},50);}
+    
+    function closeModal(id){const m=getId(id);if(m)m.classList.remove('show');}
+    
+    function openChartModal(cId,t){const m=getId('zoomModal'),c=getId('zoomContent'),tE=getId('zoomTitle'),sC=getId(cId);if(!m||!c||!sC)return;tE.innerText=t;let leg=(sC.nextElementSibling&&sC.nextElementSibling.classList.contains('g-legend'))?sC.nextElementSibling.outerHTML:'';c.innerHTML=`<div class="grouped-container" style="height:500px;width:100%;max-width:1200px;margin-bottom:15px;">${sC.innerHTML}</div>${leg}`;m.classList.add('show');}
+    
+    function showClientDetails(k){const d=clientDetails[k];if(!d)return;getId('clientsModalTitle').innerText=`Detalle de Clientes - ${k}`;let ht='';d.forEach((c,i)=>{const a25=getAccumulated(c.y2025),aP=getAccumulated(c.ppto2026),aR=getAccumulated(c.real2026);let s25=a25.length>0?a25[a25.length-1]:0,sP=aP.length>0?aP[aP.length-1]:0,sR=aR.length>0?aR[aR.length-1]:0;ht+=`<div class="client-table-wrap"><div class="client-table-title" style="cursor:pointer;" onclick="showClientChart('${k}',${i})">📊 ${c.name} <span style="font-size:0.75rem;font-weight:normal;opacity:0.8;">(Clic para ver gráfico)</span></div><table class="aligned-table" style="margin-top:0;"><thead><tr><th>Año</th>${monthShorts.map(m=>`<th>${m}</th>`).join('')}<th>Total</th></tr></thead><tbody><tr><td style="color:#9fa8da;font-weight:600;">2025</td>${a25.map(v=>`<td>${formatNoDecimal(v)}</td>`).join('')}<td style="font-weight:bold;">${formatNoDecimal(s25)}</td></tr><tr><td style="color:#81c784;font-weight:600;">Ppto 2026</td>${aP.map(v=>`<td>${formatNoDecimal(v)}</td>`).join('')}<td style="font-weight:bold;">${formatNoDecimal(sP)}</td></tr><tr><td style="color:#ffb74d;font-weight:600;">Real 2026</td>${Array(12).fill(0).map((_,j)=>`<td>${j<aR.length?formatNoDecimal(aR[j]):''}</td>`).join('')}<td style="font-weight:bold;color:#ffb74d;">${formatNoDecimal(sR)}</td></tr></tbody></table></div>`;});getId('clientsContent').innerHTML=ht;getId('clientsModal').classList.add('show');}
+    
+    function showClientChart(k,i){const c=clientDetails[k][i];if(!c)return;getId('zoomTitle').innerText=c.name+" - Tendencia";const cC=getId('zoomContent');let leg=`<div class="g-legend" style="justify-content:center; margin-top:15px; padding-bottom:20px;"><div class="gl-item"><div class="gl-box" style="background:#9fa8da;"></div> 2025</div><div class="gl-item"><div class="gl-box" style="background:#81c784;"></div> Ppto 2026</div><div class="gl-item"><div class="gl-box" style="background:#ffb74d;"></div> Real 2026</div></div>`;cC.innerHTML=`<div id="tempChartCont" style="width:100%;height:350px;"></div>${leg}`;getId('zoomModal').classList.add('show');setTimeout(()=>{drawChartStatic(c,getId('tempChartCont'),c.name,true);},50);}
+    
+    function showExecutionDetails(k,i){const d=executionDetails[k]?executionDetails[k][i]:null;if(!d)return;getId('executionModalTitle').innerText=`Ejecución - ${k} (${monthShorts[i]})`;let ht=`<table class="aligned-table"><thead><tr><th style="text-align:left;">Cliente</th><th>Ppto</th><th>Real</th><th>% Cumpl</th><th>Var</th></tr></thead><tbody>`;d.forEach(it=>{let c=it.pct>=100?'green':(it.pct>0?'orange':'red'),rS=it.isTotal?'class="total-row"':'';ht+=`<tr ${rS}><td style="text-align:left;font-weight:${it.isTotal?'bold':'normal'};">${it.name}</td><td>${it.ppto}</td><td>${it.real!==null?it.real:'-'}</td><td class="${c}" style="font-weight:bold;">${it.pct}%</td><td class="${it.var>=0?'green':'red'}">${it.var>0?'+'+it.var:it.var}</td></tr>`;});ht+=`</tbody></table>`;getId('executionContent').innerHTML=ht;getId('executionModal').classList.add('show');}
+    
+    function toggleSidebar(){getId('sidebar').classList.toggle('open');getId('sbOverlay').classList.toggle('show');}
+    function updateNav(){getId('slideCounter').innerText=`${currentSlide+1} / ${totalSlides}`;document.querySelectorAll('.sb-item').forEach(el=>el.classList.remove('active'));const a=getId(`menu-${currentSlide}`);if(a)a.classList.add('active');}
+    
+    function goSlide(i){
+        if(i<0||i>=totalSlides)return; document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));
+        const target = getId(`slide-${i}`);
+        if(target) target.classList.add('active');
+        currentSlide=i; updateNav(); getId('sidebar').classList.remove('open'); getId('sbOverlay').classList.remove('show'); getId('slidesContainer').scrollTop=0;
+        
+        setTimeout(()=>{
+            if(i===8){generateAccumTable(sectorTrends['QB'],getId('tableQB'));drawChartStatic(sectorTrends['QB'],getId('chartQB'),'QB');}
+            if(i===9){generateAccumTable(sectorTrends['QC'],getId('tableQC'));drawChartStatic(sectorTrends['QC'],getId('chartQC'),'QC');}
+            if(i===10){generateAccumTable(sectorTrends['ECO'],getId('tableEco'));drawChartStatic(sectorTrends['ECO'],getId('chartEco'),'ECO');}
+            if(i===11){generateAccumTable(sectorTrends['Grupo'],getId('tableGrupo'));drawChartStatic(sectorTrends['Grupo'],getId('chartGrupo'),'Grupo');}
+            if(i===13)drawWaterfallAzufre(getId('chartWaterfallAzufre'));
+            if(i===14)switchTab('col'); // Fuerza renderizado de tablas
+            if(i===15)drawCombinedChart(debtEvoData,ratesEvoData,getId('chartCombined'));
+            if(i===16)renderMarginView('sulfurico');
+            if(i===17)renderWKView('qbc');
+            if(i===19)switchCarteraTab('edades');
+        },50);
+    }
+    
+    function nextSlide(){goSlide(currentSlide+1);}
+    function prevSlide(){goSlide(currentSlide-1);}
+    function changeMonth(v){const m=months[v];getId('titleMonth').innerText=m;document.querySelectorAll('.badge').forEach(b=>{if(!b.style.background||b.id==='badgeMonth1')b.innerText=m.toUpperCase();});}
+    
+    document.addEventListener('DOMContentLoaded',()=>{ goSlide(0); });
+</script>
+</body>
+</html>
